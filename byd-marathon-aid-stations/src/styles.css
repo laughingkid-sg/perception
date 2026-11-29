@@ -59,14 +59,6 @@ h1, h2, h3, p { margin: 0; }
   border-radius: 0.875rem;
 }
 
-.guide-header p {
-  color: var(--accent);
-  font-weight: 800;
-  font-size: 0.875rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
 h1 {
   font-size: clamp(1.625rem, 5.6vw, 2.5rem);
   line-height: 1.1;

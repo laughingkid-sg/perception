@@ -242,10 +242,7 @@ export default function App() {
     <main className="guide">
       <header className="guide-header">
         <div className="brand-mark"><Route size={24} aria-hidden="true" /></div>
-        <div>
-          <p>BYD Marathon</p>
-          <h1>Race fuel guide</h1>
-        </div>
+        <h1>BYD Marathon 2026</h1>
       </header>
 
       <div className="guide-controls">
