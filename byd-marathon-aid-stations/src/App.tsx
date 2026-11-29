@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from
 import {
   Banana, CupSoda, Droplet, FlaskConical, List, MapPin, Minus, Plus, Route, Snowflake, Zap,
 } from 'lucide-react';
-import { loadPreferences, savePreferences, type Preferences } from './storage';
+import { loadPreferences, savePreferences, type FuelFilter, type Preferences } from './storage';
 import { clampDistance, findNextStation, fuelLabels, maxDistanceKm, stations, toKilometres, type Fuel } from './stations';
 
 const fuelIcons = {
@@ -167,12 +167,16 @@ function NextFuelStops({ distanceKm }: { distanceKm: number }) {
 
 interface FuelDetailsProps {
   distanceKm: number;
-  fuel: Fuel;
-  onFuelChange: (fuel: Fuel) => void;
+  fuel: FuelFilter;
+  onFuelChange: (fuel: FuelFilter) => void;
 }
 
 function FuelDetails({ distanceKm, fuel, onFuelChange }: FuelDetailsProps) {
-  const matchingStations = stations.filter(({ fuels }) => fuels.includes(fuel));
+  const matchingStations = stations
+    .filter(({ fuels }) => fuel === 'all' || fuels.includes(fuel))
+    .map((station) => ({ ...station, remaining: station.distanceTenths - distanceKm * 10 }));
+  const upcomingStations = matchingStations.filter(({ remaining }) => remaining >= 0);
+  const passedStations = matchingStations.filter(({ remaining }) => remaining < 0);
 
   return (
     <section aria-labelledby="fuel-details-heading">
@@ -180,6 +184,10 @@ function FuelDetails({ distanceKm, fuel, onFuelChange }: FuelDetailsProps) {
       <fieldset className="fuel-filter">
         <legend>Fuel type</legend>
         <div className="fuel-options">
+          <label className="all-fuel-option">
+            <input type="radio" name="detail-fuel" checked={fuel === 'all'} onChange={() => onFuelChange('all')} />
+            <span><List size={19} aria-hidden="true" />All fuels</span>
+          </label>
           {fuelTypes.map((type) => (
             <label key={type}>
               <input type="radio" name="detail-fuel" checked={fuel === type} onChange={() => onFuelChange(type)} />
@@ -189,9 +197,8 @@ function FuelDetails({ distanceKm, fuel, onFuelChange }: FuelDetailsProps) {
         </div>
       </fieldset>
 
-      <ul className="fuel-stops" role="list" aria-label={`${fuelLabels[fuel]} stations`}>
-        {matchingStations.map(({ distanceTenths, location }) => {
-          const remaining = distanceTenths - distanceKm * 10;
+      <ul className="fuel-stops" role="list" aria-label={fuel === 'all' ? 'All aid stations' : `${fuelLabels[fuel]} stations`}>
+        {[...upcomingStations, ...passedStations].map(({ distanceTenths, location, fuels, remaining }) => {
           const passed = remaining < 0;
 
           return (
@@ -205,6 +212,7 @@ function FuelDetails({ distanceKm, fuel, onFuelChange }: FuelDetailsProps) {
                 </p>
               </div>
               <p className="next-location">{location}</p>
+              {fuel === 'all' && <p className="station-fuels">{fuels.map((type) => fuelLabels[type]).join(' · ')}</p>}
             </li>
           );
         })}

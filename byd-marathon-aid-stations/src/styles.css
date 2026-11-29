@@ -324,6 +324,8 @@ progress::-moz-progress-bar { background: var(--accent); border-radius: 1rem; }
   touch-action: manipulation;
 }
 
+.all-fuel-option { grid-column: 1 / -1; }
+
 .fuel-options input {
   position: absolute;
   width: 1px;
@@ -411,6 +413,12 @@ progress::-moz-progress-bar { background: var(--accent); border-radius: 1rem; }
 .next-location, .no-stop {
   margin-top: 0.2rem;
   line-height: 1.3;
+}
+
+.station-fuels {
+  margin-top: 0.3rem;
+  color: var(--muted);
+  font-size: 0.875rem;
 }
 
 .course-km, .no-stop {
