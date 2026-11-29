@@ -57,6 +57,11 @@ function Stations({ index, onChange }: { index: number; onChange: (index: number
           Stop {index + 1} of {stations.length}
         </span>
       </div>
+      <div className="carousel-controls">
+        <button type="button" onClick={() => moveTo(index - 1)} disabled={index === 0}>Previous</button>
+        <p id="swipe-hint">Swipe to browse</p>
+        <button type="button" onClick={() => moveTo(index + 1)} disabled={index === stations.length - 1}>Next</button>
+      </div>
       <div
         className="station-track"
         ref={trackRef}
@@ -91,84 +96,78 @@ function Stations({ index, onChange }: { index: number; onChange: (index: number
           </article>
         ))}
       </div>
-      <div className="carousel-controls">
-        <button type="button" onClick={() => moveTo(index - 1)} disabled={index === 0}>Previous</button>
-        <p id="swipe-hint">Swipe to browse</p>
-        <button type="button" onClick={() => moveTo(index + 1)} disabled={index === stations.length - 1}>Next</button>
-      </div>
     </section>
   );
 }
 
 interface DistanceProps {
   distanceKm: number;
-  fuel: Fuel;
   onAdjust: (step: number) => void;
-  onFuelChange: (fuel: Fuel) => void;
 }
 
-function Distance({ distanceKm, fuel, onAdjust, onFuelChange }: DistanceProps) {
-  const next = findNextStation(distanceKm, fuel);
-
+function Distance({ distanceKm, onAdjust }: DistanceProps) {
   return (
-    <section aria-labelledby="distance-heading">
-      <h2 id="distance-heading">Current distance</h2>
-      <div className="distance-panel">
-        <div className="stepper">
-          <button
-            type="button"
-            aria-label="Decrease distance by 1 km"
-            disabled={distanceKm === 0}
-            onClick={() => onAdjust(-1)}
-          >
-            <Minus aria-hidden="true" />
-          </button>
+    <div className="distance-panel" role="group" aria-labelledby="distance-label">
+      <div className="stepper">
+        <button
+          type="button"
+          aria-label="Decrease distance by 1 km"
+          disabled={distanceKm === 0}
+          onClick={() => onAdjust(-1)}
+        >
+          <Minus size={28} aria-hidden="true" />
+        </button>
+        <div className="stepper-reading">
+          <span id="distance-label">Current distance</span>
           <output className="distance-value" aria-label="Current distance">
             {distanceKm} <small>km</small>
           </output>
-          <button
-            type="button"
-            aria-label="Increase distance by 1 km"
-            disabled={distanceKm === maxDistanceKm}
-            onClick={() => onAdjust(1)}
-          >
-            <Plus aria-hidden="true" />
-          </button>
         </div>
-        <progress aria-label="Course progress" value={distanceKm} max={maxDistanceKm} />
-        <span className="progress-caption">of {maxDistanceKm} km</span>
+        <button
+          type="button"
+          aria-label="Increase distance by 1 km"
+          disabled={distanceKm === maxDistanceKm}
+          onClick={() => onAdjust(1)}
+        >
+          <Plus size={28} aria-hidden="true" />
+        </button>
       </div>
+      <progress aria-label="Course progress out of 42 km" value={distanceKm} max={maxDistanceKm} />
+    </div>
+  );
+}
 
-      <fieldset className="fuel-picker">
-        <legend>Find next fuel stop</legend>
-        <div className="fuel-options">
-          {fuelTypes.map((type) => (
-            <label key={type}>
-              <input type="radio" name="fuel" checked={fuel === type} onChange={() => onFuelChange(type)} />
-              <span><FuelLabel fuel={type} /></span>
-            </label>
-          ))}
-        </div>
-      </fieldset>
-
-      <div className="next-stop" aria-live="polite" aria-atomic="true">
-        {next ? (
-          <>
-            <p className="remaining">{toKilometres(next.remainingTenths)} <small>km to go</small></p>
-            <h3>{next.location}</h3>
-            <p className="next-meta"><MapPin size={16} aria-hidden="true" />At {toKilometres(next.distanceTenths)} km · {fuelLabels[fuel]}</p>
-          </>
-        ) : (
-          <p className="no-stop">No more stations with {fuelLabels[fuel].toLowerCase()} ahead.</p>
-        )}
-      </div>
+function NextFuelStops({ distanceKm }: { distanceKm: number }) {
+  return (
+    <section aria-labelledby="fuel-stops-heading">
+      <h2 id="fuel-stops-heading">Find next fuel stop</h2>
+      <ul className="fuel-stops" role="list">
+        {fuelTypes.map((fuel) => {
+          const next = findNextStation(distanceKm, fuel);
+          return (
+            <li className="fuel-stop" key={fuel}>
+              <div className="fuel-stop-heading">
+                <h3><FuelLabel fuel={fuel} /></h3>
+                {next && <p className="remaining">{toKilometres(next.remainingTenths)} <small>km to go</small></p>}
+              </div>
+              {next ? (
+                <p className="next-location">
+                  {next.location} <span className="course-km">· At {toKilometres(next.distanceTenths)} km</span>
+                </p>
+              ) : (
+                <p className="no-stop">No stations ahead</p>
+              )}
+            </li>
+          );
+        })}
+      </ul>
     </section>
   );
 }
 
 export default function App() {
   const [preferences, setPreferences] = useState(loadPreferences);
-  const { view, stationIndex, distanceKm, fuel } = preferences;
+  const { view, stationIndex, distanceKm } = preferences;
 
   useEffect(() => savePreferences(preferences), [preferences]);
 
@@ -186,27 +185,28 @@ export default function App() {
         </div>
       </header>
 
-      <nav className="view-nav" aria-label="Race fuel guide">
-        <button type="button" aria-current={view === 'stations' ? 'page' : undefined} onClick={() => update({ view: 'stations' })}>
-          <MapPin size={18} aria-hidden="true" /> Stations
-        </button>
-        <button type="button" aria-current={view === 'distance' ? 'page' : undefined} onClick={() => update({ view: 'distance' })}>
-          <Route size={18} aria-hidden="true" /> Current distance
-        </button>
-      </nav>
-
-      {view === 'stations' ? (
-        <Stations index={stationIndex} onChange={(index) => update({ stationIndex: index })} />
-      ) : (
+      <div className="guide-controls">
         <Distance
           distanceKm={distanceKm}
-          fuel={fuel}
           onAdjust={(step) => setPreferences((previous) => ({
             ...previous,
             distanceKm: clampDistance(previous.distanceKm + step),
           }))}
-          onFuelChange={(type) => update({ fuel: type })}
         />
+        <nav className="view-nav" aria-label="Race fuel guide">
+          <button type="button" aria-current={view === 'stations' ? 'page' : undefined} onClick={() => update({ view: 'stations' })}>
+            <MapPin size={18} aria-hidden="true" /> Stations
+          </button>
+          <button type="button" aria-current={view === 'distance' ? 'page' : undefined} onClick={() => update({ view: 'distance' })}>
+            <Droplet size={18} aria-hidden="true" /> Next fuel
+          </button>
+        </nav>
+      </div>
+
+      {view === 'stations' ? (
+        <Stations index={stationIndex} onChange={(index) => update({ stationIndex: index })} />
+      ) : (
+        <NextFuelStops distanceKm={distanceKm} />
       )}
     </main>
   );

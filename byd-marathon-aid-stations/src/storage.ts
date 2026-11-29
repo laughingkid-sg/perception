@@ -1,4 +1,4 @@
-import { clampDistance, fuelLabels, stations, type Fuel } from './stations';
+import { clampDistance, stations } from './stations';
 
 type View = 'stations' | 'distance';
 
@@ -6,7 +6,6 @@ export interface Preferences {
   view: View;
   stationIndex: number;
   distanceKm: number;
-  fuel: Fuel;
 }
 
 const storageKey = 'perception:byd-marathon-aid-stations:v1';
@@ -15,7 +14,6 @@ const defaults: Preferences = {
   view: 'stations',
   stationIndex: 0,
   distanceKm: 0,
-  fuel: 'water',
 };
 
 export function loadPreferences(): Preferences {
@@ -29,9 +27,6 @@ export function loadPreferences(): Preferences {
         && saved.stationIndex >= 0
         && saved.stationIndex < stations.length ? saved.stationIndex : defaults.stationIndex,
       distanceKm: Number.isInteger(saved.distanceKm) ? clampDistance(saved.distanceKm) : defaults.distanceKm,
-      fuel: typeof saved.fuel === 'string' && Object.hasOwn(fuelLabels, saved.fuel)
-        ? saved.fuel
-        : defaults.fuel,
     };
   } catch {
     return defaults;
