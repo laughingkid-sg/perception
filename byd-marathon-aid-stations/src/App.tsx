@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react';
 import {
-  Banana, CupSoda, Droplet, FlaskConical, MapPin, Minus, Plus, Route, Snowflake, Zap,
+  Banana, CupSoda, Droplet, FlaskConical, List, MapPin, Minus, Plus, Route, Snowflake, Zap,
 } from 'lucide-react';
 import { loadPreferences, savePreferences, type Preferences } from './storage';
 import { clampDistance, findNextStation, fuelLabels, maxDistanceKm, stations, toKilometres, type Fuel } from './stations';
@@ -165,9 +165,57 @@ function NextFuelStops({ distanceKm }: { distanceKm: number }) {
   );
 }
 
+interface FuelDetailsProps {
+  distanceKm: number;
+  fuel: Fuel;
+  onFuelChange: (fuel: Fuel) => void;
+}
+
+function FuelDetails({ distanceKm, fuel, onFuelChange }: FuelDetailsProps) {
+  const matchingStations = stations.filter(({ fuels }) => fuels.includes(fuel));
+
+  return (
+    <section aria-labelledby="fuel-details-heading">
+      <h2 id="fuel-details-heading">Fuel station details</h2>
+      <fieldset className="fuel-filter">
+        <legend>Fuel type</legend>
+        <div className="fuel-options">
+          {fuelTypes.map((type) => (
+            <label key={type}>
+              <input type="radio" name="detail-fuel" checked={fuel === type} onChange={() => onFuelChange(type)} />
+              <span><FuelLabel fuel={type} /></span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
+      <ul className="fuel-stops" role="list" aria-label={`${fuelLabels[fuel]} stations`}>
+        {matchingStations.map(({ distanceTenths, location }) => {
+          const remaining = distanceTenths - distanceKm * 10;
+          const passed = remaining < 0;
+
+          return (
+            <li className={passed ? 'fuel-stop fuel-stop-passed' : 'fuel-stop'} key={distanceTenths}>
+              <div className="fuel-stop-heading">
+                <h3>{toKilometres(distanceTenths)} km</h3>
+                <p className="remaining">
+                  {remaining === 0 ? <small>At current distance</small> : (
+                    <>{toKilometres(Math.abs(remaining))} <small>{passed ? 'km behind' : 'km to go'}</small></>
+                  )}
+                </p>
+              </div>
+              <p className="next-location">{location}</p>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
+
 export default function App() {
   const [preferences, setPreferences] = useState(loadPreferences);
-  const { view, stationIndex, distanceKm } = preferences;
+  const { view, stationIndex, distanceKm, detailsFuel } = preferences;
 
   useEffect(() => savePreferences(preferences), [preferences]);
 
@@ -193,6 +241,9 @@ export default function App() {
           <button type="button" aria-current={view === 'distance' ? 'page' : undefined} onClick={() => update({ view: 'distance' })}>
             <Droplet size={18} aria-hidden="true" /> Next fuel
           </button>
+          <button type="button" aria-current={view === 'details' ? 'page' : undefined} onClick={() => update({ view: 'details' })}>
+            <List size={18} aria-hidden="true" /> Details
+          </button>
         </nav>
         <Distance
           distanceKm={distanceKm}
@@ -203,10 +254,12 @@ export default function App() {
         />
       </div>
 
-      {view === 'stations' ? (
+      {view === 'stations' && (
         <Stations index={stationIndex} onChange={(index) => update({ stationIndex: index })} />
-      ) : (
-        <NextFuelStops distanceKm={distanceKm} />
+      )}
+      {view === 'distance' && <NextFuelStops distanceKm={distanceKm} />}
+      {view === 'details' && (
+        <FuelDetails distanceKm={distanceKm} fuel={detailsFuel} onFuelChange={(fuel) => update({ detailsFuel: fuel })} />
       )}
     </main>
   );
