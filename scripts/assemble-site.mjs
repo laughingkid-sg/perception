@@ -13,6 +13,7 @@ const applications = [
   'trading-course',
   'us-compensation-compare',
   'sg-electricity-savings-calculator',
+  'byd-marathon-aid-stations',
 ];
 
 async function requireFile(filePath, description) {

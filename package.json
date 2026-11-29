@@ -9,7 +9,8 @@
     "krisflyer-spontaneous-escapes",
     "trading-course",
     "us-compensation-compare",
-    "sg-electricity-savings-calculator"
+    "sg-electricity-savings-calculator",
+    "byd-marathon-aid-stations"
   ],
   "engines": {
     "node": ">=26.0.0"
@@ -36,6 +37,8 @@
     "typecheck": "npm run typecheck --workspaces --if-present",
     "lint": "npm run lint --workspaces --if-present",
     "format": "npm run format --workspaces --if-present",
+    "dev:marathon": "npm run dev --workspace=byd-marathon-aid-stations",
+    "build:marathon": "npm run build --workspace=byd-marathon-aid-stations",
     "dev:electricity": "npm run dev --workspace=sg-electricity-savings-calculator",
     "build:electricity": "npm run build --workspace=sg-electricity-savings-calculator"
   }

@@ -10,6 +10,7 @@ on:
       - "trading-course/**"
       - "us-compensation-compare/**"
       - "sg-electricity-savings-calculator/**"
+      - "byd-marathon-aid-stations/**"
       - "navigation/**"
       - "scripts/**"
       - "package.json"
@@ -24,6 +25,7 @@ on:
       - "trading-course/**"
       - "us-compensation-compare/**"
       - "sg-electricity-savings-calculator/**"
+      - "byd-marathon-aid-stations/**"
       - "navigation/**"
       - "scripts/**"
       - "package.json"
@@ -98,6 +100,8 @@ jobs:
             workspace: us-compensation-compare
           - directory: sg-electricity-savings-calculator
             workspace: sg-electricity-savings-calculator
+          - directory: byd-marathon-aid-stations
+            workspace: byd-marathon-aid-stations
     steps:
       - name: Check out repository
         uses: actions/checkout@v6
@@ -196,6 +200,12 @@ jobs:
         with:
           name: application-sg-electricity-savings-calculator
           path: sg-electricity-savings-calculator/dist
+
+      - name: Download marathon application
+        uses: actions/download-artifact@v4
+        with:
+          name: application-byd-marathon-aid-stations
+          path: byd-marathon-aid-stations/dist
 
       - name: Assemble site
         run: node scripts/assemble-site.mjs
