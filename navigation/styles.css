@@ -195,6 +195,10 @@ h1 {
   --accent: #d5b8f2;
 }
 
+.card-marathon {
+  --accent: #ff9f86;
+}
+
 .card-number {
   position: relative;
   color: var(--accent);
