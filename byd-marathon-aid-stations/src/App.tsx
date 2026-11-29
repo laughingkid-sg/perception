@@ -326,7 +326,7 @@ export default function App() {
         <FuelDetails distanceKm={distanceKm} fuel={detailsFuel} onFuelChange={(fuel) => update({ detailsFuel: fuel })} />
       )}
       <footer className="guide-footer">
-        <p>Built with love by <a href="https://nextstack.com.sg/">NextStack</a></p>
+        <p>Built with love by <a href="https://nextstack.com.sg/">nextstack</a></p>
       </footer>
     </main>
   );
