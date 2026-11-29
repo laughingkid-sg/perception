@@ -1,8 +1,10 @@
 import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react';
 import {
-  Banana, CupSoda, Droplet, FlaskConical, List, MapPin, Minus, Plus, Route, Share2, Snowflake, X, Zap,
+  Banana, Bell, CupSoda, Droplet, FlaskConical, List, MapPin, Minus, Plus, Route, Share2, Snowflake, X, Zap,
 } from 'lucide-react';
 import shareQr from './assets/share-qr.png';
+import { GelReminderDialog, Reminders } from './Reminders';
+import { advanceGelReminders, type GelReminder } from './gel-reminders';
 import { loadPreferences, savePreferences, type FuelFilter, type Preferences } from './storage';
 import { clampDistance, findNextStation, fuelLabels, maxDistanceKm, stations, toKilometres, type Fuel } from './stations';
 
@@ -237,8 +239,7 @@ function FuelDetails({ distanceKm, fuel, onFuelChange }: FuelDetailsProps) {
   return (
     <section aria-labelledby="fuel-details-heading">
       <h2 id="fuel-details-heading">Fuel station details</h2>
-      <fieldset className="fuel-filter">
-        <legend>Fuel type</legend>
+      <fieldset className="fuel-filter" aria-label="Fuel type">
         <div className="fuel-options">
           <label className="all-fuel-option">
             <input type="radio" name="detail-fuel" checked={fuel === 'all'} onChange={() => onFuelChange('all')} />
@@ -279,12 +280,42 @@ function FuelDetails({ distanceKm, fuel, onFuelChange }: FuelDetailsProps) {
 
 export default function App() {
   const [preferences, setPreferences] = useState(loadPreferences);
-  const { view, stationIndex, distanceKm, detailsFuel } = preferences;
+  const { view, stationIndex, distanceKm, detailsFuel, reminders } = preferences;
+  const dueReminder = reminders.find((reminder) => reminder.status === 'due');
 
   useEffect(() => savePreferences(preferences), [preferences]);
 
   function update(changes: Partial<Preferences>) {
     setPreferences((previous) => ({ ...previous, ...changes }));
+  }
+
+  function adjustDistance(step: number) {
+    setPreferences((previous) => {
+      const nextKm = clampDistance(previous.distanceKm + step);
+      return {
+        ...previous,
+        distanceKm: nextKm,
+        reminders: advanceGelReminders(previous.reminders, previous.distanceKm, nextKm),
+      };
+    });
+  }
+
+  function addReminder(km: number) {
+    setPreferences((previous) => {
+      if (km < previous.distanceKm || previous.reminders.some((reminder) => reminder.km === km)) return previous;
+      const reminder: GelReminder = { km, status: km === previous.distanceKm ? 'due' : 'scheduled' };
+      return { ...previous, reminders: [...previous.reminders, reminder].sort((first, second) => first.km - second.km) };
+    });
+  }
+
+  function dismissReminder() {
+    if (!dueReminder) return;
+    setPreferences((previous) => ({
+      ...previous,
+      reminders: previous.reminders.map((reminder) => (
+        reminder.km === dueReminder.km ? { ...reminder, status: 'acknowledged' } : reminder
+      )),
+    }));
   }
 
   return (
@@ -309,13 +340,13 @@ export default function App() {
           <button type="button" aria-current={view === 'details' ? 'page' : undefined} onClick={() => update({ view: 'details' })}>
             <List size={18} aria-hidden="true" /> Details
           </button>
+          <button type="button" aria-current={view === 'reminders' ? 'page' : undefined} onClick={() => update({ view: 'reminders' })}>
+            <Bell size={18} aria-hidden="true" /> Reminders
+          </button>
         </nav>
         <Distance
           distanceKm={distanceKm}
-          onAdjust={(step) => setPreferences((previous) => ({
-            ...previous,
-            distanceKm: clampDistance(previous.distanceKm + step),
-          }))}
+          onAdjust={adjustDistance}
         />
       </div>
 
@@ -326,6 +357,18 @@ export default function App() {
       {view === 'details' && (
         <FuelDetails distanceKm={distanceKm} fuel={detailsFuel} onFuelChange={(fuel) => update({ detailsFuel: fuel })} />
       )}
+      {view === 'reminders' && (
+        <Reminders
+          distanceKm={distanceKm}
+          reminders={reminders}
+          onAdd={addReminder}
+          onRemove={(km) => setPreferences((previous) => ({
+            ...previous,
+            reminders: previous.reminders.filter((reminder) => reminder.km !== km),
+          }))}
+        />
+      )}
+      <GelReminderDialog reminder={dueReminder} onDismiss={dismissReminder} />
       <footer className="guide-footer">
         <p>Built with love by <a href={nextstackUrl} target="_blank" rel="noopener">nextstack</a></p>
       </footer>
