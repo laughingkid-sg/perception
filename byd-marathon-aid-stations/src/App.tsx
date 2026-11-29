@@ -17,6 +17,7 @@ const fuelIcons = {
 
 const fuelTypes = Object.keys(fuelLabels) as Fuel[];
 const shareUrl = 'https://perception.nextstack.com.sg/byd-marathon-aid-stations/';
+const nextstackUrl = 'https://nextstack.com.sg/?utm_source=perception&utm_medium=referral&utm_campaign=byd_marathon_2026';
 
 function FuelLabel({ fuel }: { fuel: Fuel }) {
   const Icon = fuelIcons[fuel];
@@ -326,7 +327,7 @@ export default function App() {
         <FuelDetails distanceKm={distanceKm} fuel={detailsFuel} onFuelChange={(fuel) => update({ detailsFuel: fuel })} />
       )}
       <footer className="guide-footer">
-        <p>Built with love by <a href="https://nextstack.com.sg/">nextstack</a></p>
+        <p>Built with love by <a href={nextstackUrl}>nextstack</a></p>
       </footer>
     </main>
   );
