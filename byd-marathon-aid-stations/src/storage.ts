@@ -1,6 +1,7 @@
 import { clampDistance, fuelLabels, stations, type Fuel } from './stations';
+import { loadGelReminders, type GelReminder } from './gel-reminders';
 
-type View = 'stations' | 'distance' | 'details';
+type View = 'stations' | 'distance' | 'details' | 'reminders';
 export type FuelFilter = Fuel | 'all';
 
 export interface Preferences {
@@ -8,6 +9,7 @@ export interface Preferences {
   stationIndex: number;
   distanceKm: number;
   detailsFuel: FuelFilter;
+  reminders: GelReminder[];
 }
 
 const storageKey = 'perception:byd-marathon-aid-stations:v1';
@@ -17,6 +19,7 @@ const defaults: Preferences = {
   stationIndex: 0,
   distanceKm: 0,
   detailsFuel: 'water',
+  reminders: [],
 };
 
 export function loadPreferences(): Preferences {
@@ -25,7 +28,7 @@ export function loadPreferences(): Preferences {
     if (!saved) return defaults;
 
     return {
-      view: saved.view === 'distance' || saved.view === 'details' ? saved.view : defaults.view,
+      view: saved.view === 'distance' || saved.view === 'details' || saved.view === 'reminders' ? saved.view : defaults.view,
       stationIndex: Number.isInteger(saved.stationIndex)
         && saved.stationIndex >= 0
         && saved.stationIndex < stations.length ? saved.stationIndex : defaults.stationIndex,
@@ -34,6 +37,7 @@ export function loadPreferences(): Preferences {
         || (typeof saved.detailsFuel === 'string' && Object.hasOwn(fuelLabels, saved.detailsFuel))
           ? saved.detailsFuel
           : defaults.detailsFuel,
+      reminders: loadGelReminders(saved.reminders),
     };
   } catch {
     return defaults;
