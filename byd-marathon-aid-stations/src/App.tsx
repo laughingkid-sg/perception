@@ -1,8 +1,8 @@
 import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react';
 import {
-  Banana, CupSoda, Droplet, FlaskConical, MapPin, Minus, Plus, Route, Snowflake, Zap,
+  Banana, CupSoda, Droplet, FlaskConical, List, MapPin, Minus, Plus, Route, Snowflake, Zap,
 } from 'lucide-react';
-import { loadPreferences, savePreferences, type Preferences } from './storage';
+import { loadPreferences, savePreferences, type FuelFilter, type Preferences } from './storage';
 import { clampDistance, findNextStation, fuelLabels, maxDistanceKm, stations, toKilometres, type Fuel } from './stations';
 
 const fuelIcons = {
@@ -19,6 +19,13 @@ const fuelTypes = Object.keys(fuelLabels) as Fuel[];
 function FuelLabel({ fuel }: { fuel: Fuel }) {
   const Icon = fuelIcons[fuel];
   return <><Icon size={19} aria-hidden="true" />{fuelLabels[fuel]}</>;
+}
+
+function fuelStopClassName(remainingTenths: number | undefined) {
+  if (remainingTenths === undefined) return 'fuel-stop';
+  if (remainingTenths < 0) return 'fuel-stop fuel-stop-passed';
+  if (remainingTenths < 10) return 'fuel-stop fuel-stop-nearby';
+  return 'fuel-stop';
 }
 
 function Stations({ index, onChange }: { index: number; onChange: (index: number) => void }) {
@@ -145,7 +152,7 @@ function NextFuelStops({ distanceKm }: { distanceKm: number }) {
         {fuelTypes.map((fuel) => {
           const next = findNextStation(distanceKm, fuel);
           return (
-            <li className="fuel-stop" key={fuel}>
+            <li className={fuelStopClassName(next?.remainingTenths)} key={fuel}>
               <div className="fuel-stop-heading">
                 <h3><FuelLabel fuel={fuel} /></h3>
                 {next && <p className="remaining">{toKilometres(next.remainingTenths)} <small>km to go</small></p>}
@@ -165,9 +172,65 @@ function NextFuelStops({ distanceKm }: { distanceKm: number }) {
   );
 }
 
+interface FuelDetailsProps {
+  distanceKm: number;
+  fuel: FuelFilter;
+  onFuelChange: (fuel: FuelFilter) => void;
+}
+
+function FuelDetails({ distanceKm, fuel, onFuelChange }: FuelDetailsProps) {
+  const matchingStations = stations
+    .filter(({ fuels }) => fuel === 'all' || fuels.includes(fuel))
+    .map((station) => ({ ...station, remaining: station.distanceTenths - distanceKm * 10 }));
+  const upcomingStations = matchingStations.filter(({ remaining }) => remaining >= 0);
+  const passedStations = matchingStations.filter(({ remaining }) => remaining < 0);
+
+  return (
+    <section aria-labelledby="fuel-details-heading">
+      <h2 id="fuel-details-heading">Fuel station details</h2>
+      <fieldset className="fuel-filter">
+        <legend>Fuel type</legend>
+        <div className="fuel-options">
+          <label className="all-fuel-option">
+            <input type="radio" name="detail-fuel" checked={fuel === 'all'} onChange={() => onFuelChange('all')} />
+            <span><List size={19} aria-hidden="true" />All fuels</span>
+          </label>
+          {fuelTypes.map((type) => (
+            <label key={type}>
+              <input type="radio" name="detail-fuel" checked={fuel === type} onChange={() => onFuelChange(type)} />
+              <span><FuelLabel fuel={type} /></span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
+      <ul className="fuel-stops" role="list" aria-label={fuel === 'all' ? 'All aid stations' : `${fuelLabels[fuel]} stations`}>
+        {[...upcomingStations, ...passedStations].map(({ distanceTenths, location, fuels, remaining }) => {
+          const passed = remaining < 0;
+
+          return (
+            <li className={fuelStopClassName(remaining)} key={distanceTenths}>
+              <div className="fuel-stop-heading">
+                <h3>{toKilometres(distanceTenths)} km</h3>
+                <p className="remaining">
+                  {remaining === 0 ? <small>At current distance</small> : (
+                    <>{toKilometres(Math.abs(remaining))} <small>{passed ? 'km behind' : 'km to go'}</small></>
+                  )}
+                </p>
+              </div>
+              <p className="next-location">{location}</p>
+              {fuel === 'all' && <p className="station-fuels">{fuels.map((type) => fuelLabels[type]).join(' · ')}</p>}
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
+
 export default function App() {
   const [preferences, setPreferences] = useState(loadPreferences);
-  const { view, stationIndex, distanceKm } = preferences;
+  const { view, stationIndex, distanceKm, detailsFuel } = preferences;
 
   useEffect(() => savePreferences(preferences), [preferences]);
 
@@ -179,10 +242,7 @@ export default function App() {
     <main className="guide">
       <header className="guide-header">
         <div className="brand-mark"><Route size={24} aria-hidden="true" /></div>
-        <div>
-          <p>BYD Marathon</p>
-          <h1>Race fuel guide</h1>
-        </div>
+        <h1>BYD Marathon 2026</h1>
       </header>
 
       <div className="guide-controls">
@@ -192,6 +252,9 @@ export default function App() {
           </button>
           <button type="button" aria-current={view === 'distance' ? 'page' : undefined} onClick={() => update({ view: 'distance' })}>
             <Droplet size={18} aria-hidden="true" /> Next fuel
+          </button>
+          <button type="button" aria-current={view === 'details' ? 'page' : undefined} onClick={() => update({ view: 'details' })}>
+            <List size={18} aria-hidden="true" /> Details
           </button>
         </nav>
         <Distance
@@ -203,10 +266,12 @@ export default function App() {
         />
       </div>
 
-      {view === 'stations' ? (
+      {view === 'stations' && (
         <Stations index={stationIndex} onChange={(index) => update({ stationIndex: index })} />
-      ) : (
-        <NextFuelStops distanceKm={distanceKm} />
+      )}
+      {view === 'distance' && <NextFuelStops distanceKm={distanceKm} />}
+      {view === 'details' && (
+        <FuelDetails distanceKm={distanceKm} fuel={detailsFuel} onFuelChange={(fuel) => update({ detailsFuel: fuel })} />
       )}
     </main>
   );

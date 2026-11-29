@@ -59,14 +59,6 @@ h1, h2, h3, p { margin: 0; }
   border-radius: 0.875rem;
 }
 
-.guide-header p {
-  color: var(--accent);
-  font-weight: 800;
-  font-size: 0.875rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
 h1 {
   font-size: clamp(1.625rem, 5.6vw, 2.5rem);
   line-height: 1.1;
@@ -87,7 +79,7 @@ h2 {
 
 .view-nav {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.25rem;
   padding: 0.25rem;
   background: #e4e9f0;
@@ -298,6 +290,68 @@ progress::-webkit-progress-bar { background: #e4e9f0; }
 progress::-webkit-progress-value { background: var(--accent); border-radius: 1rem; }
 progress::-moz-progress-bar { background: var(--accent); border-radius: 1rem; }
 
+.fuel-filter {
+  min-inline-size: 0;
+  margin: 0.75rem 0 1rem;
+  padding: 0;
+  border: 0;
+}
+
+.fuel-filter legend {
+  margin-bottom: 0.5rem;
+  padding: 0;
+  font-weight: 700;
+}
+
+.fuel-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.fuel-options label {
+  position: relative;
+  display: grid;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.all-fuel-option { grid-column: 1 / -1; }
+
+.fuel-options input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.fuel-options span {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 3.125rem;
+  padding: 0.375rem;
+  border: 1px solid var(--line);
+  border-radius: 0.625rem;
+  background: var(--panel);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.fuel-options svg { flex: none; }
+
+.fuel-options input:checked + span {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: #fff1eb;
+}
+
+.fuel-options input:focus-visible + span {
+  outline: 3px solid #2362be;
+  outline-offset: 2px;
+}
+
 .fuel-stops {
   display: grid;
   gap: 0.5rem;
@@ -341,9 +395,28 @@ progress::-moz-progress-bar { background: var(--accent); border-radius: 1rem; }
 
 .remaining small { font-size: 0.875rem; }
 
+.fuel-stop-nearby {
+  border-color: var(--accent);
+  background: #fff1eb;
+  box-shadow: inset 3px 0 var(--accent);
+}
+
+.fuel-stop-passed {
+  color: var(--muted);
+  background: #e6eaf0;
+}
+
+.fuel-stop-passed .remaining { color: inherit; }
+
 .next-location, .no-stop {
   margin-top: 0.2rem;
   line-height: 1.3;
+}
+
+.station-fuels {
+  margin-top: 0.3rem;
+  color: var(--muted);
+  font-size: 0.875rem;
 }
 
 .course-km, .no-stop {
@@ -352,6 +425,11 @@ progress::-moz-progress-bar { background: var(--accent); border-radius: 1rem; }
 }
 
 .course-km { white-space: nowrap; }
+
+@media (max-width: 23rem) {
+  .view-nav button svg { display: none; }
+  .fuel-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 
 @media (max-width: 760px) {
   :root {
