@@ -403,6 +403,12 @@ progress::-moz-progress-bar { background: var(--accent); border-radius: 1rem; }
 
 .remaining small { font-size: 0.875rem; }
 
+.fuel-stop-nearby {
+  border-color: var(--accent);
+  background: #fff1eb;
+  box-shadow: inset 3px 0 var(--accent);
+}
+
 .fuel-stop-passed {
   color: var(--muted);
   background: #e6eaf0;

@@ -21,6 +21,13 @@ function FuelLabel({ fuel }: { fuel: Fuel }) {
   return <><Icon size={19} aria-hidden="true" />{fuelLabels[fuel]}</>;
 }
 
+function fuelStopClassName(remainingTenths: number | undefined) {
+  if (remainingTenths === undefined) return 'fuel-stop';
+  if (remainingTenths < 0) return 'fuel-stop fuel-stop-passed';
+  if (remainingTenths < 10) return 'fuel-stop fuel-stop-nearby';
+  return 'fuel-stop';
+}
+
 function Stations({ index, onChange }: { index: number; onChange: (index: number) => void }) {
   const trackRef = useRef<HTMLDivElement>(null);
   const initialIndex = useRef(index);
@@ -145,7 +152,7 @@ function NextFuelStops({ distanceKm }: { distanceKm: number }) {
         {fuelTypes.map((fuel) => {
           const next = findNextStation(distanceKm, fuel);
           return (
-            <li className="fuel-stop" key={fuel}>
+            <li className={fuelStopClassName(next?.remainingTenths)} key={fuel}>
               <div className="fuel-stop-heading">
                 <h3><FuelLabel fuel={fuel} /></h3>
                 {next && <p className="remaining">{toKilometres(next.remainingTenths)} <small>km to go</small></p>}
@@ -202,7 +209,7 @@ function FuelDetails({ distanceKm, fuel, onFuelChange }: FuelDetailsProps) {
           const passed = remaining < 0;
 
           return (
-            <li className={passed ? 'fuel-stop fuel-stop-passed' : 'fuel-stop'} key={distanceTenths}>
+            <li className={fuelStopClassName(remaining)} key={distanceTenths}>
               <div className="fuel-stop-heading">
                 <h3>{toKilometres(distanceTenths)} km</h3>
                 <p className="remaining">
