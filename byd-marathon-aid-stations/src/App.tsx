@@ -71,7 +71,7 @@ function ShareGuide() {
         </div>
         <p id="share-description">Scan the QR code to open the guide.</p>
         <img src={shareQr} alt="QR code for the BYD Marathon 2026 race fuel guide" className="share-qr" />
-        <a className="share-url" href={shareUrl}>{shareUrl}</a>
+        <a className="share-url" href={shareUrl} target="_blank" rel="noopener">{shareUrl}</a>
       </dialog>
     </>
   );
@@ -327,7 +327,7 @@ export default function App() {
         <FuelDetails distanceKm={distanceKm} fuel={detailsFuel} onFuelChange={(fuel) => update({ detailsFuel: fuel })} />
       )}
       <footer className="guide-footer">
-        <p>Built with love by <a href={nextstackUrl}>nextstack</a></p>
+        <p>Built with love by <a href={nextstackUrl} target="_blank" rel="noopener">nextstack</a></p>
       </footer>
     </main>
   );
