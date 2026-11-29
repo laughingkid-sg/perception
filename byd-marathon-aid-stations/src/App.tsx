@@ -1,7 +1,8 @@
 import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react';
 import {
-  Banana, CupSoda, Droplet, FlaskConical, List, MapPin, Minus, Plus, Route, Snowflake, Zap,
+  Banana, CupSoda, Droplet, FlaskConical, List, MapPin, Minus, Plus, Route, Share2, Snowflake, X, Zap,
 } from 'lucide-react';
+import shareQr from './assets/share-qr.png';
 import { loadPreferences, savePreferences, type FuelFilter, type Preferences } from './storage';
 import { clampDistance, findNextStation, fuelLabels, maxDistanceKm, stations, toKilometres, type Fuel } from './stations';
 
@@ -15,6 +16,8 @@ const fuelIcons = {
 };
 
 const fuelTypes = Object.keys(fuelLabels) as Fuel[];
+const shareUrl = 'https://perception.nextstack.com.sg/byd-marathon-aid-stations/';
+const nextstackUrl = 'https://nextstack.com.sg/?utm_source=perception&utm_medium=referral&utm_campaign=byd_marathon_2026';
 
 function FuelLabel({ fuel }: { fuel: Fuel }) {
   const Icon = fuelIcons[fuel];
@@ -26,6 +29,52 @@ function fuelStopClassName(remainingTenths: number | undefined) {
   if (remainingTenths < 0) return 'fuel-stop fuel-stop-passed';
   if (remainingTenths < 10) return 'fuel-stop fuel-stop-nearby';
   return 'fuel-stop';
+}
+
+function ShareGuide() {
+  const [isOpen, setIsOpen] = useState(false);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+
+  useLayoutEffect(() => {
+    const dialog = dialogRef.current!;
+    if (isOpen && !dialog.open) dialog.showModal();
+    if (!isOpen && dialog.open) dialog.close();
+  }, [isOpen]);
+
+  return (
+    <>
+      <button
+        className="share-button"
+        type="button"
+        aria-haspopup="dialog"
+        ref={buttonRef}
+        onClick={() => setIsOpen(true)}
+      >
+        <Share2 size={18} aria-hidden="true" /> Share
+      </button>
+      <dialog
+        className="share-dialog"
+        aria-labelledby="share-heading"
+        aria-describedby="share-description"
+        ref={dialogRef}
+        onClose={() => {
+          setIsOpen(false);
+          buttonRef.current?.focus();
+        }}
+      >
+        <div className="share-dialog-heading">
+          <h2 id="share-heading">Share the race fuel guide</h2>
+          <button type="button" aria-label="Close share dialog" onClick={() => setIsOpen(false)}>
+            <X size={22} aria-hidden="true" />
+          </button>
+        </div>
+        <p id="share-description">Scan the QR code to open the guide.</p>
+        <img src={shareQr} alt="QR code for the BYD Marathon 2026 race fuel guide" className="share-qr" />
+        <a className="share-url" href={shareUrl} target="_blank" rel="noopener">{shareUrl}</a>
+      </dialog>
+    </>
+  );
 }
 
 function Stations({ index, onChange }: { index: number; onChange: (index: number) => void }) {
@@ -242,7 +291,11 @@ export default function App() {
     <main className="guide">
       <header className="guide-header">
         <div className="brand-mark"><Route size={24} aria-hidden="true" /></div>
-        <h1>BYD Marathon 2026</h1>
+        <div className="guide-title">
+          <h1>BYD Marathon 2026</h1>
+          <p>Race fuel guide</p>
+        </div>
+        <ShareGuide />
       </header>
 
       <div className="guide-controls">
@@ -273,6 +326,9 @@ export default function App() {
       {view === 'details' && (
         <FuelDetails distanceKm={distanceKm} fuel={detailsFuel} onFuelChange={(fuel) => update({ detailsFuel: fuel })} />
       )}
+      <footer className="guide-footer">
+        <p>Built with love by <a href={nextstackUrl} target="_blank" rel="noopener">nextstack</a></p>
+      </footer>
     </main>
   );
 }
