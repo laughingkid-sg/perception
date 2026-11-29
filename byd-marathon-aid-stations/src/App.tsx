@@ -237,8 +237,7 @@ function FuelDetails({ distanceKm, fuel, onFuelChange }: FuelDetailsProps) {
   return (
     <section aria-labelledby="fuel-details-heading">
       <h2 id="fuel-details-heading">Fuel station details</h2>
-      <fieldset className="fuel-filter">
-        <legend>Fuel type</legend>
+      <fieldset className="fuel-filter" aria-label="Fuel type">
         <div className="fuel-options">
           <label className="all-fuel-option">
             <input type="radio" name="detail-fuel" checked={fuel === 'all'} onChange={() => onFuelChange('all')} />
