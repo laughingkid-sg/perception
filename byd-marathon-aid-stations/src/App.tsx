@@ -186,13 +186,6 @@ export default function App() {
       </header>
 
       <div className="guide-controls">
-        <Distance
-          distanceKm={distanceKm}
-          onAdjust={(step) => setPreferences((previous) => ({
-            ...previous,
-            distanceKm: clampDistance(previous.distanceKm + step),
-          }))}
-        />
         <nav className="view-nav" aria-label="Race fuel guide">
           <button type="button" aria-current={view === 'stations' ? 'page' : undefined} onClick={() => update({ view: 'stations' })}>
             <MapPin size={18} aria-hidden="true" /> Stations
@@ -201,6 +194,13 @@ export default function App() {
             <Droplet size={18} aria-hidden="true" /> Next fuel
           </button>
         </nav>
+        <Distance
+          distanceKm={distanceKm}
+          onAdjust={(step) => setPreferences((previous) => ({
+            ...previous,
+            distanceKm: clampDistance(previous.distanceKm + step),
+          }))}
+        />
       </div>
 
       {view === 'stations' ? (
