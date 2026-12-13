@@ -247,6 +247,23 @@ h1 {
   transform: translate(3px, -3px);
 }
 
+.retired-apps {
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.11);
+}
+
+.retired-apps h2 {
+  margin: 0 0 16px;
+  font-size: 1.5rem;
+  font-weight: 620;
+}
+
+.retired-apps .app-card {
+  min-height: auto;
+  padding-right: 56px;
+}
+
 footer {
   padding-top: 32px;
   letter-spacing: 0.09em;
