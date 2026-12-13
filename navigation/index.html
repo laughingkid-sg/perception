@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Open one of the six tools in the Perception application collection."
+      content="Browse active and retired apps in the Perception application collection."
     />
     <link
       rel="icon"
@@ -30,7 +30,7 @@
         <h1 id="page-title">Just Kudos Things</h1>
       </section>
 
-      <nav class="app-grid" aria-label="Applications">
+      <nav class="app-grid" aria-label="Active apps">
         <a
           class="app-card card-housing"
           href="./housing-affordability-calculator/"
@@ -125,22 +125,26 @@
           </span>
           <span class="card-arrow" aria-hidden="true">↗</span>
         </a>
-        <a
-          class="app-card card-marathon"
-          href="./byd-marathon-aid-stations/"
-          data-application="byd-marathon-aid-stations"
-        >
-          <span class="card-number">07</span>
-          <span class="card-content">
-            <span class="card-kicker">Race day</span>
-            <span class="card-title">BYD Marathon aid stations</span>
-            <span class="card-description">
-              Browse aid stations and find the next stop for your fuel.
-            </span>
-          </span>
-          <span class="card-arrow" aria-hidden="true">↗</span>
-        </a>
       </nav>
+
+      <section class="retired-apps" aria-labelledby="retired-title">
+        <h2 id="retired-title">Retired</h2>
+        <div class="app-grid">
+          <a
+            class="app-card card-marathon"
+            href="./byd-marathon-aid-stations/"
+            data-application="byd-marathon-aid-stations"
+          >
+            <span class="card-content">
+              <span class="card-title">BYD Marathon Aid Stations</span>
+              <span class="card-description">
+                Browse aid stations and find the next stop for your fuel.
+              </span>
+            </span>
+            <span class="card-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </section>
 
       <footer>
         <p>Select an application to open it.</p>

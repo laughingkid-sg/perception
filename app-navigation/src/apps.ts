@@ -2,7 +2,6 @@ import {
   BookOpen,
   Building2,
   Calculator,
-  Droplet,
   CircleDollarSign,
   Plane,
   Zap,
@@ -18,13 +17,6 @@ export interface PerceptionApplication {
 }
 
 export const applications: PerceptionApplication[] = [
-  {
-    description: 'Find fuel along the marathon route',
-    icon: Droplet,
-    name: 'BYD Marathon',
-    path: 'byd-marathon-aid-stations/',
-    slug: 'byd-marathon-aid-stations',
-  },
   {
     description: 'Track electricity plan savings',
     icon: Zap,

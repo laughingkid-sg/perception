@@ -1,4 +1,4 @@
-import { Grip, Home, PanelTopClose, Sparkles } from 'lucide-react';
+import { ChevronDown, Grip, Home, PanelTopClose, Sparkles } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
 import { applications, findCurrentApplication } from './apps';
 import {
@@ -54,6 +54,7 @@ function savePreferences(preferences: LauncherPreferences) {
 export function App({ host }: { host: HTMLElement }) {
   const initialPreferences = useMemo(readPreferences, []);
   const [collapsed, setCollapsed] = useState(initialPreferences.collapsed);
+  const [appListOpen, setAppListOpen] = useState(false);
   const [position, setPosition] = useState<LauncherPosition>(
     initialPreferences.position
       ? clampPosition(initialPreferences.position, getViewport(), orbDiameter, orbMargin)
@@ -66,8 +67,23 @@ export function App({ host }: { host: HTMLElement }) {
     pointerId: number;
   } | null>(null);
   const suppressNextClick = useRef(false);
+  const appSwitcher = useRef<HTMLDivElement>(null);
+  const appSwitcherButton = useRef<HTMLButtonElement>(null);
   const siteRoot = useMemo(getSiteRoot, []);
   const currentApplication = findCurrentApplication(window.location.pathname);
+
+  useEffect(() => {
+    if (!appListOpen) return;
+
+    const handleOutsidePointerDown = (event: PointerEvent) => {
+      if (appSwitcher.current && !event.composedPath().includes(appSwitcher.current)) {
+        setAppListOpen(false);
+      }
+    };
+
+    document.addEventListener('pointerdown', handleOutsidePointerDown);
+    return () => document.removeEventListener('pointerdown', handleOutsidePointerDown);
+  }, [appListOpen]);
 
   useEffect(() => {
     host.dataset.collapsed = String(collapsed);
@@ -160,23 +176,51 @@ export function App({ host }: { host: HTMLElement }) {
 
       <span aria-hidden="true" className="divider" />
 
-      <div className="app-list">
-        {applications.map((application) => {
-          const Icon = application.icon;
-          const isCurrent = currentApplication?.slug === application.slug;
-          return (
-            <a
-              aria-current={isCurrent ? 'page' : undefined}
-              className="app-link"
-              href={new URL(application.path, siteRoot).href}
-              key={application.slug}
-              title={application.description}
-            >
-              <Icon aria-hidden="true" size={17} strokeWidth={2.15} />
-              <span className="app-name">{application.name}</span>
-            </a>
-          );
-        })}
+      <div
+        className="app-switcher"
+        ref={appSwitcher}
+        onBlur={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget)) setAppListOpen(false);
+        }}
+        onKeyDown={(event) => {
+          if (event.key !== 'Escape' || !appListOpen) return;
+          event.stopPropagation();
+          setAppListOpen(false);
+          appSwitcherButton.current?.focus();
+        }}
+      >
+        <button
+          aria-controls="perception-app-list"
+          aria-expanded={appListOpen}
+          aria-label={currentApplication ? `Switch app, current app: ${currentApplication.name}` : undefined}
+          className="app-switcher-button"
+          onClick={() => setAppListOpen((open) => !open)}
+          ref={appSwitcherButton}
+          type="button"
+        >
+          <span>{currentApplication?.name ?? 'Choose an app'}</span>
+          <ChevronDown aria-hidden="true" size={16} />
+        </button>
+
+        <ul className="app-list" hidden={!appListOpen} id="perception-app-list">
+          {applications.map((application) => {
+            const Icon = application.icon;
+            const isCurrent = currentApplication?.slug === application.slug;
+            return (
+              <li key={application.slug}>
+                <a
+                  aria-current={isCurrent ? 'page' : undefined}
+                  className="app-link"
+                  href={new URL(application.path, siteRoot).href}
+                  title={application.description}
+                >
+                  <Icon aria-hidden="true" size={17} strokeWidth={2.15} />
+                  {application.name}
+                </a>
+              </li>
+            );
+          })}
+        </ul>
       </div>
 
       <button

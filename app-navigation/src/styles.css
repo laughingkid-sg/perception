@@ -83,26 +83,66 @@ a {
   height: 28px;
 }
 
-.app-list {
-  display: flex;
+.app-switcher {
   flex: 1 1 auto;
-  gap: 6px;
+  max-width: 17rem;
   min-width: 0;
-  overflow-x: auto;
-  scrollbar-width: none;
+  position: relative;
 }
 
-.app-list::-webkit-scrollbar {
-  display: none;
+.app-switcher-button {
+  align-items: center;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid var(--launcher-border);
+  border-radius: 12px;
+  color: #f7fafc;
+  cursor: pointer;
+  display: flex;
+  font-size: 14px;
+  gap: 8px;
+  justify-content: space-between;
+  min-height: 42px;
+  padding: 0 12px;
+  text-align: left;
+  width: 100%;
+}
+
+.app-switcher-button span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.app-switcher-button:hover,
+.app-switcher-button[aria-expanded="true"] {
+  background: rgba(255, 255, 255, 0.13);
+}
+
+.app-switcher-button[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+.app-list {
+  background: #101827;
+  border: 1px solid var(--launcher-border);
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.32);
+  inset: calc(100% + 8px) 0 auto;
+  list-style: none;
+  margin: 0;
+  max-height: min(22rem, calc(100dvh - 72px));
+  overflow-y: auto;
+  padding: 5px;
+  position: absolute;
 }
 
 .app-link {
   align-items: center;
   border: 1px solid transparent;
-  border-radius: 12px;
+  border-radius: 8px;
   color: #9facbf;
-  display: inline-flex;
-  flex: 0 0 auto;
+  display: flex;
+  font-size: 14px;
   gap: 8px;
   min-height: 42px;
   padding: 0 13px;
@@ -121,7 +161,8 @@ a {
   color: var(--launcher-accent);
 }
 
-.app-link svg {
+.app-link svg,
+.app-switcher-button svg {
   flex: 0 0 auto;
 }
 
@@ -141,6 +182,7 @@ a {
   color: #cbd5e1;
   flex: 0 0 42px;
   height: 42px;
+  margin-inline-start: auto;
   transition: 150ms ease;
 }
 
@@ -170,10 +212,15 @@ a {
 
 .orb:focus-visible,
 .collapse-button:focus-visible,
-.app-link:focus-visible,
+.app-switcher-button:focus-visible,
 .home-link:focus-visible {
   outline: 3px solid rgba(124, 231, 196, 0.45);
   outline-offset: 2px;
+}
+
+.app-link:focus-visible {
+  outline: 2px solid var(--launcher-accent);
+  outline-offset: -2px;
 }
 
 .orb-grip {
@@ -195,14 +242,8 @@ a {
   }
 
   .brand-copy,
-  .divider,
-  .app-name {
+  .divider {
     display: none;
-  }
-
-  .app-link {
-    justify-content: center;
-    padding: 0 11px;
   }
 }
 
