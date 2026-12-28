@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import {
-  breaches, causes, dataTypes, daysSince, filterBreaches, fines, groupBreaches, longestStreak,
+  breaches, causes, critical, dataTypes, daysSince, filterBreaches, fines, groupBreaches, longestStreak,
   totalExposed, type SortKey,
 } from '../breaches';
 import {
@@ -9,6 +9,7 @@ import {
 import { Select } from './Select';
 
 const previewSize = 15;
+const alert = critical.find((entry) => entry.level === 'money');
 const industries = groupBreaches(breaches, (b) => [b.industry]);
 const silent = breaches.filter((b) => b.count === null).length;
 const serious = breaches.filter((b) => b.seriously).length;
@@ -90,6 +91,15 @@ export function Home() {
   const all = useRef<HTMLElement>(null);
   return (
     <>
+      {alert && (
+        <a className="alert" href="#/code-red">
+          <span className="wrap">
+            <span className="alert-label">Code Red</span>
+            <strong>{alert.headline}</strong>
+            <span className="alert-more">{formatDate(alert.date)}. See what happened <span aria-hidden="true">→</span></span>
+          </span>
+        </a>
+      )}
       <section className="hero">
         <div className="wrap hero-grid">
           <div>

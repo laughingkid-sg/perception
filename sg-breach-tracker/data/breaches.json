@@ -1,6 +1,91 @@
 {
   "updated": "2026-12-28",
+  "critical": [
+    {
+      "level": "money",
+      "breach": null,
+      "name": "Maybank Singapore",
+      "date": "2026-12-27",
+      "loss": 227000,
+      "headline": "S$227,000 taken from 138 Maybank Singapore customers",
+      "summary": "The Maybank2u SG web banking platform was hit. About 1,160 customers had unauthorised activity on their accounts, and 138 of them had money transferred out.",
+      "quip": "Web banking is closed until further notice. The money left before the notice.",
+      "status": "Maybank says it will reimburse the customers whose money was moved. It has not said how the attackers got in. Web banking has been restricted since 25 December, while the app, cards and ATMs still work.",
+      "sources": [
+        {
+          "name": "Maybank Singapore",
+          "url": "https://www.maybank2u.com.sg/en/personal/about_us/important-notices/2026/update-temporary-unavailability-maybank2u-online-banking.page"
+        },
+        {
+          "name": "The Straits Times",
+          "url": "https://sg.news.yahoo.com/maybank-singapore-hit-cyberattack-unauthorised-151300010.html"
+        }
+      ]
+    },
+    {
+      "level": "money",
+      "breach": "capitastar",
+      "loss": null,
+      "headline": "CapitaStar members’ vouchers redeemed without permission",
+      "summary": "eCapitaVouchers were redeemed from certain members’ accounts without authorisation. CapitaLand did not say how many members were affected or what the vouchers were worth.",
+      "status": "CapitaStar says it is restoring members’ balances. A police report has been made."
+    },
+    {
+      "level": "system",
+      "breach": "gmp-recruitment",
+      "headline": "GMP Recruitment’s server and backups encrypted",
+      "summary": "Attackers raised their own access rights, then used ransomware to encrypt the server and the backups. The data was offered for sale on a leak site.",
+      "status": "The PDPC accepted a voluntary undertaking from GMP to improve its security."
+    },
+    {
+      "level": "system",
+      "breach": "dementia-singapore",
+      "headline": "Unauthorised notifications sent to CARA app members",
+      "summary": "On 1 November, the app sent notifications that Dementia Singapore had not authorised. That is how the charity found out.",
+      "status": "The app provider contained the incident, and members were asked to update the app."
+    },
+    {
+      "level": "data",
+      "breach": "atlas-kitchen",
+      "headline": "Atlas diners targeted using their real orders",
+      "summary": "Atlas received reports of scammers posing as restaurants and quoting diners’ genuine order details. It told diners to check any payment request with the restaurant directly.",
+      "status": "No total for any losses has been given."
+    },
+    {
+      "level": "data",
+      "breach": "secura-group",
+      "headline": "Secura’s shareholder register published",
+      "summary": "Documents taken from a former service provider were published. They included a register with the names, identification numbers and addresses of 1,506 shareholders.",
+      "status": "The provider reported it to the police, the PDPC and the Cyber Security Agency."
+    }
+  ],
   "breaches": [
+    {
+      "slug": "mount-alvernia-hospital",
+      "name": "Mount Alvernia Hospital",
+      "date": "2026-12-28",
+      "discovered": "2026-12-24",
+      "industry": "Healthcare",
+      "count": 12300,
+      "unit": "patient records",
+      "cause": "unknown",
+      "vendor": null,
+      "data": [
+        "name",
+        "contact",
+        "nric",
+        "dob"
+      ],
+      "summary": "About 12,300 patient records may have been accessed through an online services portal. They potentially include names, phone numbers, encrypted NRIC numbers and dates of birth. The hospital found no evidence that medical records or financial information were accessed.",
+      "quip": "The NRIC numbers were encrypted. The bar is low, but they cleared it.",
+      "seriously": false,
+      "sources": [
+        {
+          "name": "The Straits Times",
+          "url": "https://sg.news.yahoo.com/over-12-000-patient-records-092435403.html"
+        }
+      ]
+    },
     {
       "slug": "nhg-health",
       "name": "NHG Health",
@@ -433,6 +518,10 @@
         {
           "name": "CNA",
           "url": "https://www.channelnewsasia.com/singapore/atlas-kitchen-cybersecurity-breach-data-6694886"
+        },
+        {
+          "name": "The Straits Times",
+          "url": "https://sg.news.yahoo.com/diner-data-exposed-cyber-attack-011000382.html"
         }
       ]
     },
@@ -1223,6 +1312,15 @@
       "source": {
         "name": "The Straits Times",
         "url": "https://www.straitstimes.com/business/multi-currency-mobile-wallet-ichange-hit-by-cyber-breach-card-services-remain-down"
+      }
+    },
+    {
+      "name": "Instarem",
+      "date": "2026-12-04",
+      "note": "Taken offline after a cyber incident. Its parent, Nium, says no customer funds or personal information were compromised.",
+      "source": {
+        "name": "Nium",
+        "url": "https://www.instarem.com/founder-note.html"
       }
     },
     {

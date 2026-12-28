@@ -2,13 +2,15 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { breaches, slugify, updated } from './breaches';
 import { Home } from './components/Home';
 import { About, Industries, Industry, NotFound, Organisation, Organisations } from './components/pages';
+import { CodeRed } from './components/CodeRed';
 import { formatDate } from './components/shared';
 
 const siteName = 'Singapore Breach Tracker';
-const links = [['', 'Home'], ['organisations', 'Organisations'], ['industries', 'Industries'], ['about', 'About']];
+const links = [['', 'Home'], ['code-red', 'Code Red'], ['organisations', 'Organisations'], ['industries', 'Industries'], ['about', 'About']];
 
 function resolve(section: string, slug?: string): { page: ReactNode; title?: string } {
   if (section === '') return { page: <Home /> };
+  if (section === 'code-red' && !slug) return { page: <CodeRed />, title: 'Code Red' };
   if (section === 'about' && !slug) return { page: <About />, title: 'About' };
   if (section === 'organisations') {
     if (!slug) return { page: <Organisations />, title: 'Organisations' };
@@ -54,7 +56,7 @@ export function App() {
           <a className="brand" href="#/"><span aria-hidden="true" className="brand-bar" />{siteName}</a>
           <nav aria-label="Main">
             {links.map(([path, label]) => (
-              <a aria-current={section === path ? 'page' : undefined} href={`#/${path}`} key={path}>{label}</a>
+              <a aria-current={section === path ? 'page' : undefined} className={path || undefined} href={`#/${path}`} key={path}>{label}</a>
             ))}
           </nav>
         </div>
