@@ -1,0 +1,95 @@
+import source from '../data/breaches.json' with { type: 'json' };
+
+export const causes = {
+  vendor: 'A supplier was breached',
+  flaw: 'Flaw or exposed system',
+  credentials: 'Stolen login',
+  ransomware: 'Ransomware',
+  human: 'Human error',
+  unknown: 'Not stated',
+} as const;
+
+export const dataTypes = {
+  name: 'Name',
+  contact: 'Email or phone',
+  nric: 'NRIC, FIN or other ID',
+  passport: 'Passport details',
+  dob: 'Date of birth',
+  address: 'Home address',
+  financial: 'Financial details',
+  health: 'Health-related details',
+  orders: 'Orders and purchases',
+  travel: 'Travel bookings',
+  vehicle: 'Vehicle details',
+  credentials: 'Encrypted passwords',
+  work: 'HR and payroll records',
+} as const;
+
+export interface Source {
+  name: string;
+  url: string;
+}
+
+export interface Breach {
+  slug: string;
+  name: string;
+  /** When the breach was disclosed, not when it happened. */
+  date: string;
+  discovered: string | null;
+  industry: string;
+  /** null when no overall figure was given. */
+  count: number | null;
+  unit: string | null;
+  cause: keyof typeof causes;
+  vendor: string | null;
+  data: (keyof typeof dataTypes)[];
+  summary: string;
+  quip: string | null;
+  /** A linked source quotes the organisation saying it takes this seriously. */
+  seriously: boolean;
+  sources: Source[];
+}
+
+export type SortKey = 'date' | 'count' | 'name';
+
+const sorters: Record<SortKey, (a: Breach, b: Breach) => number> = {
+  date: (a, b) => b.date.localeCompare(a.date) || a.name.localeCompare(b.name),
+  count: (a, b) => (b.count ?? -1) - (a.count ?? -1) || a.name.localeCompare(b.name),
+  name: (a, b) => a.name.localeCompare(b.name),
+};
+
+export const breaches = (source.breaches as Breach[]).toSorted(sorters.date);
+export const { fines, updated, watchlist } = source;
+
+/** Days since the epoch at midnight Singapore time. */
+const dayNumber = (iso: string) => Date.parse(`${iso}T00:00:00+08:00`) / 864e5;
+export const daysBetween = (from: string, to: string) => dayNumber(to) - dayNumber(from);
+export const daysSince = (iso: string, now = Date.now()) =>
+  Math.max(0, Math.floor(now / 864e5 - dayNumber(iso)));
+
+export const slugify = (text: string) =>
+  text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+export const totalExposed = (list: Breach[]) =>
+  list.reduce((total, breach) => total + (breach.count ?? 0), 0);
+
+export function filterBreaches(list: Breach[], search: string, industry: string, sort: SortKey) {
+  const term = search.trim().toLowerCase();
+  return list
+    .filter((b) => b.name.toLowerCase().includes(term) && (!industry || b.industry === industry))
+    .toSorted(sorters[sort]);
+}
+
+export function groupBreaches<K extends string>(list: Breach[], keys: (breach: Breach) => K[]) {
+  const groups = new Map<K, Breach[]>();
+  for (const breach of list) {
+    for (const key of keys(breach)) groups.set(key, [...(groups.get(key) ?? []), breach]);
+  }
+  return [...groups].sort(
+    ([a, x], [b, y]) => y.length - x.length || totalExposed(y) - totalExposed(x) || a.localeCompare(b),
+  );
+}
+
+export function longestStreak(list: Breach[]) {
+  const dates = [...new Set(list.map((b) => b.date))].sort();
+  return Math.max(0, ...dates.slice(1).map((date, index) => daysBetween(dates[index], date)));
+}
