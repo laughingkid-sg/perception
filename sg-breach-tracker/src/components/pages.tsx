@@ -1,10 +1,10 @@
 import {
-  breaches, causes, dataTypes, daysBetween, filterBreaches, groupBreaches, totalExposed, watchlist,
+  breaches, causes, criticalFor, dataTypes, daysBetween, filterBreaches, groupBreaches, totalExposed, watchlist,
   type Breach,
 } from '../breaches';
 import {
   breachHref, BreachTable, Exposed, External, formatDate, formatNumber, industryHref, IndustryTag,
-  plural, SourceLink,
+  LevelBadge, plural, SourceLink,
 } from './shared';
 
 const Breadcrumb = ({ here, href, label }: { here: string; href: string; label: string }) => (
@@ -35,6 +35,7 @@ export const Organisations = () => (
 
 export function Organisation({ breach }: { breach: Breach }) {
   const lag = breach.discovered === null ? null : daysBetween(breach.discovered, breach.date);
+  const incident = criticalFor(breach);
   const related = breaches.filter((b) => b !== breach && b.industry === breach.industry).slice(0, 5);
   return (
     <article className="wrap narrow">
@@ -42,6 +43,12 @@ export function Organisation({ breach }: { breach: Breach }) {
       <h1>{breach.name}</h1>
       {breach.quip && <p className="quip">{breach.quip}</p>}
       <p className="summary">{breach.summary}</p>
+      {incident && (
+        <aside className={`escalated level-${incident.level}`}>
+          <LevelBadge level={incident.level} />
+          <p>{incident.summary}</p>
+        </aside>
+      )}
       <dl className="facts">
         <div>
           <dt>Exposed</dt>
@@ -164,6 +171,11 @@ export const About = () => (
         It is a count of statements, not of security.
       </li>
     </ul>
+    <h2>When it gets worse</h2>
+    <p>
+      Most entries are about data being exposed. If the data was then misused, the system was
+      misused or money was taken, it also goes on the <a href="#/code-red">Code Red</a> page.
+    </p>
     <h2>Watchlist</h2>
     <p>
       These incidents are confirmed, but the sources we read did not confirm that personal data was

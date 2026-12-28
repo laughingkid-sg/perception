@@ -50,6 +50,29 @@ export interface Breach {
   sources: Source[];
 }
 
+/** What was done after the attackers got in, worst first. */
+export const levels = {
+  money: { rank: 4, name: 'Money taken', test: 'Money or something worth money left people’s accounts.' },
+  system: { rank: 3, name: 'System misused', test: 'Attackers used the system itself, or locked its owner out of it.' },
+  data: { rank: 2, name: 'Data misused', test: 'Stolen data was published or used to target people.' },
+} as const;
+export type Level = keyof typeof levels;
+
+interface CriticalEntry {
+  level: Level;
+  /** Slug of the matching breach, or null when personal data exposure is unconfirmed. */
+  breach: string | null;
+  name?: string;
+  date?: string;
+  /** In S$. Only for the money level; null when the value was not given. */
+  loss?: number | null;
+  headline: string;
+  summary: string;
+  status: string;
+  quip?: string;
+  sources?: Source[];
+}
+
 export type SortKey = 'date' | 'count' | 'name';
 
 const sorters: Record<SortKey, (a: Breach, b: Breach) => number> = {
@@ -60,6 +83,17 @@ const sorters: Record<SortKey, (a: Breach, b: Breach) => number> = {
 
 export const breaches = (source.breaches as Breach[]).toSorted(sorters.date);
 export const { fines, updated, watchlist } = source;
+
+export const critical = (source.critical as CriticalEntry[])
+  .map((entry) => {
+    const breach = breaches.find((b) => b.slug === entry.breach);
+    const { name, date, sources } = { ...breach, ...entry };
+    if (!name || !date || !sources) throw new Error(`Incomplete critical entry: ${entry.headline}`);
+    return { ...entry, name, date, sources };
+  })
+  .toSorted((a, b) => b.date.localeCompare(a.date));
+export type Critical = (typeof critical)[number];
+export const criticalFor = (breach: Breach) => critical.find((entry) => entry.breach === breach.slug);
 
 /** Days since the epoch at midnight Singapore time. */
 const dayNumber = (iso: string) => Date.parse(`${iso}T00:00:00+08:00`) / 864e5;

@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { slugify, type Breach, type Source } from '../breaches';
+import { criticalFor, levels, slugify, type Breach, type Level, type Source } from '../breaches';
 
 export const formatNumber = (value: number) => value.toLocaleString('en-SG');
 export const formatDate = (iso: string) =>
@@ -29,6 +29,10 @@ export const IndustryTag = ({ industry }: { industry: string }) => (
   <a className="tag" href={industryHref(industry)}>{industry}</a>
 );
 
+export const LevelBadge = ({ level }: { level: Level }) => (
+  <a className={`level level-${level}`} href="#/code-red">{levels[level].name}</a>
+);
+
 export function BreachTable({ list, showIndustry = true, showQuips = true }: {
   list: Breach[];
   showIndustry?: boolean;
@@ -47,10 +51,13 @@ export function BreachTable({ list, showIndustry = true, showQuips = true }: {
           </tr>
         </thead>
         <tbody>
-          {list.map((breach) => (
+          {list.map((breach) => {
+            const incident = criticalFor(breach);
+            return (
             <tr key={breach.slug}>
               <th scope="row">
                 <a href={breachHref(breach)}>{breach.name}</a>
+                {incident && <> <LevelBadge level={incident.level} /></>}
                 {showQuips && breach.quip && <span className="aside">{breach.quip}</span>}
               </th>
               <td className="date">{formatDate(breach.date)}</td>
@@ -61,7 +68,8 @@ export function BreachTable({ list, showIndustry = true, showQuips = true }: {
               {showIndustry && <td className="industry"><IndustryTag industry={breach.industry} /></td>}
               <td className="src"><SourceLink source={breach.sources[0]} /></td>
             </tr>
-          ))}
+            );
+          })}
         </tbody>
       </table>
     </div>

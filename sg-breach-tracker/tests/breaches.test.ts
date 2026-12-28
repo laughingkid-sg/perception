@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
-  breaches, causes, dataTypes, daysBetween, daysSince, filterBreaches, longestStreak, updated, watchlist,
+  breaches, causes, critical, dataTypes, daysBetween, daysSince, filterBreaches, longestStreak, updated, watchlist,
 } from '../src/breaches.ts';
 
 test('every breach is complete and sourced', () => {
@@ -37,4 +37,18 @@ test('filters by name and industry, and sorts undisclosed counts last', () => {
   const byCount = filterBreaches(breaches, '', '', 'count');
   assert.equal(byCount[0].slug, 'changi-airport');
   assert.equal(byCount.at(-1)?.count, null);
+});
+
+test('critical entries match a tracked breach or carry their own source', () => {
+  for (const entry of critical) {
+    if (entry.breach === null) {
+      assert.ok(!breaches.some((b) => b.name === entry.name), `${entry.name} should link to its breach`);
+    } else {
+      assert.ok(breaches.some((b) => b.slug === entry.breach), entry.breach);
+    }
+    assert.equal(entry.level === 'money', entry.loss !== undefined, `${entry.name}: loss is for money only`);
+    assert.ok(entry.date <= updated, entry.name);
+    assert.ok(entry.sources.length > 0, entry.name);
+  }
+  assert.equal(new Set(critical.map((entry) => entry.name)).size, critical.length);
 });
