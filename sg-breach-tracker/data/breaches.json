@@ -2,6 +2,32 @@
   "updated": "2026-12-28",
   "breaches": [
     {
+      "slug": "mount-alvernia-hospital",
+      "name": "Mount Alvernia Hospital",
+      "date": "2026-12-28",
+      "discovered": "2026-12-24",
+      "industry": "Healthcare",
+      "count": 12300,
+      "unit": "patient records",
+      "cause": "unknown",
+      "vendor": null,
+      "data": [
+        "name",
+        "contact",
+        "nric",
+        "dob"
+      ],
+      "summary": "About 12,300 patient records may have been accessed through an online services portal. They potentially include names, phone numbers, encrypted NRIC numbers and dates of birth. The hospital found no evidence that medical records or financial information were accessed.",
+      "quip": "The NRIC numbers were encrypted. The bar is low, but they cleared it.",
+      "seriously": false,
+      "sources": [
+        {
+          "name": "The Straits Times",
+          "url": "https://sg.news.yahoo.com/over-12-000-patient-records-092435403.html"
+        }
+      ]
+    },
+    {
       "slug": "nhg-health",
       "name": "NHG Health",
       "date": "2026-12-24",
@@ -433,6 +459,10 @@
         {
           "name": "CNA",
           "url": "https://www.channelnewsasia.com/singapore/atlas-kitchen-cybersecurity-breach-data-6694886"
+        },
+        {
+          "name": "The Straits Times",
+          "url": "https://sg.news.yahoo.com/diner-data-exposed-cyber-attack-011000382.html"
         }
       ]
     },
@@ -1223,6 +1253,15 @@
       "source": {
         "name": "The Straits Times",
         "url": "https://www.straitstimes.com/business/multi-currency-mobile-wallet-ichange-hit-by-cyber-breach-card-services-remain-down"
+      }
+    },
+    {
+      "name": "Instarem",
+      "date": "2026-12-04",
+      "note": "Taken offline after a cyber incident. Its parent, Nium, says no customer funds or personal information were compromised.",
+      "source": {
+        "name": "Nium",
+        "url": "https://www.instarem.com/founder-note.html"
       }
     },
     {
