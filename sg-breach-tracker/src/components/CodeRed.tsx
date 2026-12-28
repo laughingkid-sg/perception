@@ -27,13 +27,17 @@ export const CodeRed = () => (
   <>
     <section className="red-hero">
       <div className="wrap">
-        <h1>Code Red</h1>
-        <p className="lede">
-          Losing your data is the usual. This page is for when they did something with it, or went
-          straight for the money.
-        </p>
-        <p className="red-total">S${formatNumber(totalLoss)}</p>
-        <p>confirmed taken in 2026, not counting vouchers nobody has put a price on.</p>
+        <div>
+          <h1>Code Red</h1>
+          <p className="lede">
+            Losing your data is the usual. This page is for when they did something with it, or went
+            straight for the money.
+          </p>
+        </div>
+        <div>
+          <p className="red-total">S${formatNumber(totalLoss)}</p>
+          <p>confirmed taken in 2026, not counting vouchers nobody has put a price on.</p>
+        </div>
       </div>
     </section>
     <section className="band">
