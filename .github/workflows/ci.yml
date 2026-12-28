@@ -11,6 +11,7 @@ on:
       - "us-compensation-compare/**"
       - "sg-electricity-savings-calculator/**"
       - "byd-marathon-aid-stations/**"
+      - "sg-breach-tracker/**"
       - "navigation/**"
       - "scripts/**"
       - "package.json"
@@ -26,6 +27,7 @@ on:
       - "us-compensation-compare/**"
       - "sg-electricity-savings-calculator/**"
       - "byd-marathon-aid-stations/**"
+      - "sg-breach-tracker/**"
       - "navigation/**"
       - "scripts/**"
       - "package.json"
@@ -102,6 +104,8 @@ jobs:
             workspace: sg-electricity-savings-calculator
           - directory: byd-marathon-aid-stations
             workspace: byd-marathon-aid-stations
+          - directory: sg-breach-tracker
+            workspace: sg-breach-tracker
     steps:
       - name: Check out repository
         uses: actions/checkout@v6
@@ -206,6 +210,12 @@ jobs:
         with:
           name: application-byd-marathon-aid-stations
           path: byd-marathon-aid-stations/dist
+
+      - name: Download breach tracker application
+        uses: actions/download-artifact@v4
+        with:
+          name: application-sg-breach-tracker
+          path: sg-breach-tracker/dist
 
       - name: Assemble site
         run: node scripts/assemble-site.mjs

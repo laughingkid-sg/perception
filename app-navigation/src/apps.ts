@@ -4,6 +4,7 @@ import {
   Calculator,
   CircleDollarSign,
   Plane,
+  ShieldAlert,
   Zap,
   type LucideIcon,
 } from 'lucide-react';
@@ -17,6 +18,13 @@ export interface PerceptionApplication {
 }
 
 export const applications: PerceptionApplication[] = [
+  {
+    description: 'Track data breaches in Singapore',
+    icon: ShieldAlert,
+    name: 'Breach tracker',
+    path: 'sg-breach-tracker/',
+    slug: 'sg-breach-tracker',
+  },
   {
     description: 'Track electricity plan savings',
     icon: Zap,
