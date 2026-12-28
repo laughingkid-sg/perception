@@ -1,6 +1,7 @@
 import { ChevronDown, Grip, Home, PanelTopClose, Sparkles } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
 import { applications, findCurrentApplication } from './apps';
+import { getSiteRoot } from './site-root';
 import {
   clampPosition,
   defaultLauncherPreferences,
@@ -15,15 +16,6 @@ const orbMargin = 12;
 
 function getViewport() {
   return { height: window.innerHeight, width: window.innerWidth };
-}
-
-function getSiteRoot() {
-  const configuredRoot = document
-    .querySelector<HTMLScriptElement>('script[data-perception-navigation-script]')
-    ?.getAttribute('data-site-root');
-  if (configuredRoot) return new URL(configuredRoot, window.location.href);
-
-  return new URL(/* @vite-ignore */ '../', import.meta.url);
 }
 
 function getDefaultPosition(): LauncherPosition {

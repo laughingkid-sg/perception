@@ -1,0 +1,33 @@
+:host {
+  clear: both;
+  display: block;
+  width: 100%;
+}
+
+.terms {
+  background: #080c16;
+  box-sizing: border-box;
+  color: #b4bfd0;
+  display: flex;
+  flex-wrap: wrap;
+  font:
+    13px/1.5 Inter,
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    sans-serif;
+  gap: 4px 16px;
+  justify-content: center;
+  padding: 14px 16px;
+  text-align: center;
+}
+
+a {
+  color: #7ce7c4;
+  text-underline-offset: 3px;
+}
+
+a:focus-visible {
+  outline: 2px solid #7ce7c4;
+  outline-offset: 3px;
+}

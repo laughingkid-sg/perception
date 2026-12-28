@@ -277,6 +277,51 @@ footer p {
   margin: 0;
 }
 
+footer a {
+  color: #85f2d0;
+  text-underline-offset: 4px;
+}
+
+.terms {
+  max-width: 68ch;
+  margin: 0 auto;
+  padding: clamp(36px, 6vw, 64px) 0 32px;
+  color: #c3cad8;
+  line-height: 1.65;
+}
+
+.terms h1 {
+  color: #f5f7fb;
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  letter-spacing: -0.045em;
+}
+
+.terms h2 {
+  margin: 32px 0 6px;
+  color: #f5f7fb;
+  font-size: 1.15rem;
+  font-weight: 620;
+}
+
+.terms p {
+  margin: 0;
+}
+
+.terms .summary {
+  margin-top: 28px;
+  padding: 18px 20px;
+  border: 1px solid rgba(133, 242, 208, 0.4);
+  border-radius: 14px;
+  background: rgba(17, 21, 34, 0.78);
+  color: #f5f7fb;
+  font-size: 1.08rem;
+}
+
+.terms .updated {
+  margin-top: 32px;
+  color: #8f98ac;
+}
+
 @media (max-width: 820px) {
   .app-grid {
     grid-template-columns: 1fr;
