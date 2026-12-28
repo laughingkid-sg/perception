@@ -70,6 +70,8 @@ The combined static site is written to `dist/` with this URL structure:
 
 The assembler injects the shared launcher into each compiled application's `index.html`. The launcher renders inside a Shadow DOM to isolate its styles from every application. Because it is built and cached separately, launcher-only changes do not require rebuilding unchanged applications.
 
+The launcher also offers backup and restore in every application that saves data in the browser, except `byd-marathon-aid-stations`. When an application adds or renames a storage key, update `storedKeys` in `app-navigation/src/backup.ts`.
+
 The launcher sets `--perception-launcher-height` on the page. Anything pinned to the top of the window should offset itself with `var(--perception-launcher-height, 0px)` so the launcher does not cover it.
 
 The output uses relative asset paths, so the entire `dist/` folder can be deployed to most static hosting platforms without provider-specific configuration. Use `npm run preview` after building to test application switching across the complete site.
