@@ -1,6 +1,8 @@
-import { ChevronDown, Grip, Home, PanelTopClose, Sparkles } from 'lucide-react';
+import { ChevronDown, DatabaseBackup, Grip, Home, PanelTopClose, Sparkles } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
 import { applications, findCurrentApplication } from './apps';
+import { storedKeys } from './backup';
+import { BackupDialog } from './BackupDialog';
 import { getSiteRoot } from './site-root';
 import {
   clampPosition,
@@ -47,6 +49,7 @@ export function App({ host }: { host: HTMLElement }) {
   const initialPreferences = useMemo(readPreferences, []);
   const [collapsed, setCollapsed] = useState(initialPreferences.collapsed);
   const [appListOpen, setAppListOpen] = useState(false);
+  const [backupOpen, setBackupOpen] = useState(false);
   const [position, setPosition] = useState<LauncherPosition>(
     initialPreferences.position
       ? clampPosition(initialPreferences.position, getViewport(), orbDiameter, orbMargin)
@@ -81,6 +84,18 @@ export function App({ host }: { host: HTMLElement }) {
     host.dataset.collapsed = String(collapsed);
     savePreferences({ collapsed, position });
   }, [collapsed, host, position]);
+
+  // Applications offset anything pinned to the top of the window by this height.
+  useEffect(() => {
+    const observer = new ResizeObserver(() => {
+      document.documentElement.style.setProperty(
+        '--perception-launcher-height',
+        `${host.offsetHeight}px`,
+      );
+    });
+    observer.observe(host);
+    return () => observer.disconnect();
+  }, [host]);
 
   useEffect(() => {
     const handleResize = () => {
@@ -215,6 +230,19 @@ export function App({ host }: { host: HTMLElement }) {
         </ul>
       </div>
 
+      {currentApplication && Object.hasOwn(storedKeys, currentApplication.slug) && (
+        <button
+          aria-haspopup="dialog"
+          aria-label="Back up or restore your data"
+          className="collapse-button backup-open"
+          onClick={() => setBackupOpen(true)}
+          type="button"
+        >
+          <DatabaseBackup aria-hidden="true" size={18} />
+          <span>Back up</span>
+        </button>
+      )}
+
       <button
         aria-label="Collapse application navigation into a draggable button"
         className="collapse-button"
@@ -224,6 +252,10 @@ export function App({ host }: { host: HTMLElement }) {
       >
         <PanelTopClose aria-hidden="true" size={19} />
       </button>
+
+      {backupOpen && currentApplication && (
+        <BackupDialog application={currentApplication} onClose={() => setBackupOpen(false)} />
+      )}
     </nav>
   );
 }

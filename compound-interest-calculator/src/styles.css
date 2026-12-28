@@ -319,7 +319,7 @@ thead .sticky-year { z-index: 7; }
 .weighted-empty h3 { margin: 0 0 5px; color: #29413d; }
 
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
-.drawer-layer, .modal-layer { position: fixed; inset: 0; z-index: 100; }
+.drawer-layer, .modal-layer { position: fixed; inset: var(--perception-launcher-height, 0px) 0 0; z-index: 100; }
 .drawer-backdrop, .modal-backdrop { position: absolute; inset: 0; width: 100%; border: 0; background: rgba(10, 25, 24, 0.48); backdrop-filter: blur(3px); }
 .saved-drawer { position: absolute; top: 0; right: 0; display: flex; width: min(700px, 94vw); height: 100%; flex-direction: column; overflow: hidden; border-left: 1px solid #bdc9c1; background: #f5f7f3; box-shadow: -22px 0 60px rgba(9, 31, 28, 0.22); animation: drawer-in 180ms ease-out; }
 .drawer-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; padding: 25px 26px 20px; border-bottom: 1px solid #d5ddd7; background: #fff; }

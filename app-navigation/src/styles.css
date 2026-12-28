@@ -230,7 +230,136 @@ a {
   right: 5px;
 }
 
+.backup-open {
+  flex: 0 0 auto;
+  font-size: 14px;
+  gap: 8px;
+  padding: 0 14px;
+}
+
+.backup-open + .collapse-button {
+  margin-inline-start: 0;
+}
+
+.backup {
+  background: #101827;
+  border: 1px solid var(--launcher-border);
+  border-radius: 16px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+  color: #dbe3ee;
+  font-size: 15px;
+  line-height: 1.5;
+  max-width: 480px;
+  padding: 0;
+  width: calc(100% - 32px);
+}
+
+.backup::backdrop {
+  background: rgba(4, 8, 16, 0.6);
+}
+
+.backup-body {
+  padding: 22px 24px 24px;
+}
+
+.backup-heading {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+}
+
+.backup h2,
+.backup h3 {
+  color: #fff;
+  margin: 0;
+}
+
+.backup h2 {
+  font-size: 20px;
+}
+
+.backup h3 {
+  border-top: 1px solid var(--launcher-border);
+  font-size: 16px;
+  margin: 20px 0 12px;
+  padding-top: 18px;
+}
+
+.backup p {
+  margin: 10px 0 16px;
+}
+
+.backup .backup-note {
+  color: #9facbf;
+  font-size: 14px;
+  margin: 12px 0 0;
+}
+
+.backup .backup-message {
+  color: #ffc9a8;
+  margin: 14px 0 0;
+}
+
+.backup-confirm {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 4px 16px 16px;
+}
+
+.backup-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.backup-button {
+  align-items: center;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid var(--launcher-border);
+  border-radius: 10px;
+  color: #f7fafc;
+  cursor: pointer;
+  display: inline-flex;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 14px;
+}
+
+.backup-button:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.13);
+}
+
+.backup-button.primary {
+  background: var(--launcher-accent);
+  border-color: transparent;
+  color: #07110e;
+  font-weight: 650;
+}
+
+.backup-button.primary:hover:not(:disabled) {
+  background: #a0f0d7;
+}
+
+.backup-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.backup-button:focus-visible {
+  outline: 3px solid rgba(124, 231, 196, 0.45);
+  outline-offset: 2px;
+}
+
 @media (max-width: 760px) {
+  .backup-open {
+    flex-basis: 42px;
+    padding: 0;
+  }
+
+  .backup-open span {
+    display: none;
+  }
+
   :host {
     height: 62px;
   }
