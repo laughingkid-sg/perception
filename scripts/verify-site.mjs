@@ -12,6 +12,7 @@ const applications = [
   'us-compensation-compare',
   'sg-electricity-savings-calculator',
   'byd-marathon-aid-stations',
+  'sg-breach-tracker',
 ];
 
 async function requirePath(target, description) {

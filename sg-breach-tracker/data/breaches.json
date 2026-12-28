@@ -1,0 +1,1309 @@
+{
+  "updated": "2026-12-28",
+  "breaches": [
+    {
+      "slug": "nhg-health",
+      "name": "NHG Health",
+      "date": "2026-12-24",
+      "discovered": "2026-12-22",
+      "industry": "Healthcare",
+      "count": 1100000,
+      "unit": "people",
+      "cause": "flaw",
+      "vendor": null,
+      "data": [
+        "name",
+        "contact",
+        "nric",
+        "health"
+      ],
+      "summary": "Someone accessed the system NHG Health uses to manage administrative contact with patients. Names, contact details, NRIC numbers, ages and administrative codes for chronic diseases were involved. Medical records and bank details are held separately and were not accessed. The Health Minister said there was no evidence so far that data was downloaded.",
+      "quip": "Announced on Christmas Eve. It was not on anyone's list.",
+      "seriously": false,
+      "sources": [
+        {
+          "name": "CNA",
+          "url": "https://www.channelnewsasia.com/singapore/nhg-cybersecurity-incident-personal-data-synpaxe-6735791"
+        }
+      ]
+    },
+    {
+      "slug": "capitastar",
+      "name": "CapitaStar",
+      "date": "2026-12-23",
+      "discovered": "2026-12-20",
+      "industry": "Retail",
+      "count": null,
+      "unit": null,
+      "cause": "unknown",
+      "vendor": null,
+      "data": [
+        "name",
+        "contact"
+      ],
+      "summary": "Some members' names, email addresses and mobile numbers were accessed through the CapitaLand rewards app. Unauthorised eCapitaVoucher redemptions were also made on certain accounts, and CapitaStar said it was restoring the balances.",
+      "quip": "Finally, someone redeemed their vouchers before they expired.",
+      "seriously": false,
+      "sources": [
+        {
+          "name": "CNA",
+          "url": "https://www.channelnewsasia.com/singapore/capitaland-capitastar-app-cybersecurity-incident-6733361"
+        }
+      ]
+    },
+    {
+      "slug": "rolex",
+      "name": "Rolex",
+      "date": "2026-12-20",
+      "discovered": null,
+      "industry": "Retail",
+      "count": null,
+      "unit": null,
+      "cause": "unknown",
+      "vendor": null,
+      "data": [
+        "name",
+        "contact",
+        "nric"
+      ],
+      "summary": "Rolex emailed customers to say a third party broke into its internal systems in early December and exported data. This included names, phone numbers, email addresses and some identification numbers. Passwords and bank details were not involved.",
+      "quip": "The waitlist was shorter this time.",
+      "seriously": false,
+      "sources": [
+        {
+          "name": "Lianhe Zaobao",
+          "url": "https://www.zaobao.com.sg/news/singapore/story20261220-10182791"
+        }
+      ]
+    },
+    {
+      "slug": "ikea-singapore",
+      "name": "IKEA Singapore",
+      "date": "2026-12-20",
+      "discovered": "2026-12-14",
+      "industry": "Retail",
+      "count": null,
+      "unit": null,
+      "cause": "vendor",
+      "vendor": "Yotpo",
+      "data": [
+        "name",
+        "contact",
+        "orders"
+      ],
+      "summary": "Data on customers who reviewed products was downloaded from Yotpo, which runs IKEA's product reviews. It included first names, email addresses, reviews, order numbers and dates.",
+      "quip": "Some assembly required. Some disclosure also required.",
+      "seriously": true,
+      "sources": [
+        {
+          "name": "CNA",
+          "url": "https://www.channelnewsasia.com/singapore/ikea-singapore-customer-data-exposed-data-breach-yotpo-6727826"
+        }
+      ]
+    },
+    {
+      "slug": "seedly",
+      "name": "Seedly",
+      "date": "2026-12-18",
+      "discovered": "2026-12-15",
+      "industry": "Finance",
+      "count": null,
+      "unit": null,
+      "cause": "unknown",
+      "vendor": null,
+      "data": [
+        "name",
+        "contact",
+        "financial"
+      ],
+      "summary": "Contact details were accessed. For some people who used the old expense-tracking feature, so were account balances, transaction records, account numbers and masked card numbers. Seedly found no evidence that passwords were compromised.",
+      "quip": "The expense tracker was discontinued. The expenses were not.",
+      "seriously": false,
+      "sources": [
+        {
+          "name": "Seedly",
+          "url": "https://seedly.sg/posts/statement-from-seedly-on-a-cybersecurity-incident"
+        },
+        {
+          "name": "CNA",
+          "url": "https://www.channelnewsasia.com/singapore/seedly-data-breach-cyberattack-banking-finance-6726886"
+        }
+      ]
+    },
+    {
+      "slug": "myrepublic",
+      "name": "MyRepublic",
+      "date": "2026-12-18",
+      "discovered": null,
+      "industry": "Telco & Media",
+      "count": null,
+      "unit": null,
+      "cause": "unknown",
+      "vendor": null,
+      "data": [
+        "name",
+        "nric",
+        "contact"
+      ],
+      "summary": "An attack on customer support systems on 14 December exposed names, NRIC or FIN numbers, phone numbers and email addresses of past and present mobile customers. Fewer than 20 people also had uploaded documents leaked.",
+      "quip": "Past customers were included, so leaving did not help.",
+      "seriously": true,
+      "sources": [
+        {
+          "name": "MyRepublic",
+          "url": "https://myrepublic.net/sg/disclosure-cybersecurity-attack-and-data-breach/"
+        }
+      ]
+    },
+    {
+      "slug": "beyond-the-vines",
+      "name": "Beyond The Vines",
+      "date": "2026-12-18",
+      "discovered": "2026-12-11",
+      "industry": "Retail",
+      "count": null,
+      "unit": null,
+      "cause": "vendor",
+      "vendor": "Yotpo",
+      "data": [
+        "name",
+        "contact",
+        "orders"
+      ],
+      "summary": "Loyalty programme provider Yotpo was breached. Customer email addresses were affected, along with names, phone numbers and order details where available. The brand found no evidence that its own systems were compromised.",
+      "quip": "The loyalty programme shared more than points.",
+      "seriously": false,
+      "sources": [
+        {
+          "name": "CNA",
+          "url": "https://www.channelnewsasia.com/singapore/moneymax-beyond-vines-angra-wines-spirits-cybersecurity-6726696"
+        }
+      ]
+    },
+    {
+      "slug": "drinkies",
+      "name": "Drinkies.sg",
+      "date": "2026-12-17",
+      "discovered": "2026-12-04",
+      "industry": "Retail",
+      "count": 38000,
+      "unit": "people",
+      "cause": "unknown",
+      "vendor": null,
+      "data": [
+        "name",
+        "nric",
+        "contact",
+        "address",
+        "dob",
+        "orders"
+      ],
+      "summary": "An unauthorised party downloaded data from a cloud storage environment. It may have included names, partial NRIC numbers, contact details, addresses, dates of birth and orders. Operator Asia Pacific Breweries said not every person's data was necessarily downloaded.",
+      "quip": "Your beer order history may now be known to people other than your recycling bin.",
+      "seriously": false,
+      "sources": [
+        {
+          "name": "CNA",
+          "url": "https://www.channelnewsasia.com/singapore/drinkies-sg-data-breach-asia-pacific-breweries-6722421"
+        }
+      ]
+    },
+    {
+      "slug": "robinsons",
+      "name": "Robinsons",
+      "date": "2026-12-17",
+      "discovered": "2026-12-11",
+      "industry": "Retail",
+      "count": null,
+      "unit": null,
+      "cause": "vendor",
+      "vendor": "Yotpo",
+      "data": [
+        "name",
+        "contact",
+        "orders"
+      ],
+      "summary": "Loyalty programme provider Yotpo was breached. Names, email addresses, mobile numbers and order details may have been exposed. Robinsons said its own website and systems were unaffected.",
+      "quip": "The department store went online-only in 2021. Its customer list has now followed.",
+      "seriously": false,
+      "sources": [
+        {
+          "name": "The Straits Times via Yahoo",
+          "url": "https://sg.news.yahoo.com/data-breach-robinsons-loyalty-vendor-111000741.html"
+        }
+      ]
+    },
+    {
+      "slug": "swee-lee",
+      "name": "Swee Lee",
+      "date": "2026-12-16",
+      "discovered": "2026-12-11",
+      "industry": "Retail",
+      "count": null,
+      "unit": null,
+      "cause": "vendor",
+      "vendor": "Undisclosed provider",
+      "data": [
+        "name",
+        "contact"
+      ],
+      "summary": "Names, email addresses and/or phone numbers of Singapore customers were downloaded from a service provider's system. Swee Lee did not name the provider or say how many customers were affected.",
+      "quip": "The provider remains unnamed. The customers were less fortunate.",
+      "seriously": false,
+      "sources": [
+        {
+          "name": "The Straits Times via Yahoo",
+          "url": "https://sg.news.yahoo.com/swee-lee-hit-data-breach-040537379.html"
+        }
+      ]
+    },
+    {
+      "slug": "chan-brothers",
+      "name": "Chan Brothers",
+      "date": "2026-12-16",
+      "discovered": "2026-12-10",
+      "industry": "Travel & Transport",
+      "count": 80000,
+      "unit": "people",
+      "cause": "vendor",
+      "vendor": "Undisclosed provider",
+      "data": [
+        "passport",
+        "contact"
+      ],
+      "summary": "A third-party server supporting the booking systems of Chan Brothers Travel and Chan's World Holidays was accessed. Passport details, email addresses and contact numbers may have been exposed.",
+      "quip": "Your passport has now travelled without you.",
+      "seriously": false,
+      "sources": [
+        {
+          "name": "AsiaOne",
+          "url": "https://www.asiaone.com/singapore/chan-brothers-travel-data-breach-passport-details"
+        }
+      ]
+    },
+    {
+      "slug": "parking-sg",
+      "name": "Parking.sg",
+      "date": "2026-12-14",
+      "discovered": "2026-12-12",
+      "industry": "Government",
+      "count": 47820,
+      "unit": "parking sessions",
+      "cause": "flaw",
+      "vendor": null,
+      "data": [
+        "vehicle"
+      ],
+      "summary": "An unused login method let an outsider sign up to an internal admin portal. They retrieved 47,820 parking sessions covering 38,679 vehicle numbers, with place, time and fee. The team then published a full technical post-mortem.",
+      "quip": "Published a minute-by-minute account of what went wrong. Frankly, showing off.",
+      "seriously": false,
+      "sources": [
+        {
+          "name": "Open Government Products",
+          "url": "https://opengovsg.substack.com/p/parkingsg-security-incident-how-did"
+        }
+      ]
+    },
+    {
+      "slug": "koufu",
+      "name": "Koufu",
+      "date": "2026-12-14",
+      "discovered": "2026-05-26",
+      "industry": "Food & Beverage",
+      "count": null,
+      "unit": null,
+      "cause": "vendor",
+      "vendor": "Former IT vendor",
+      "data": [
+        "name",
+        "contact",
+        "credentials"
+      ],
+      "summary": "An archived backup of Koufu's discontinued Eat app was accessed at a former IT vendor, which had kept it without Koufu's knowledge. It held names, email addresses, mobile numbers and encrypted passwords. Koufu was first contacted about it on 26 May.",
+      "quip": "Please allow 202 days for your order to be ready.",
+      "seriously": false,
+      "sources": [
+        {
+          "name": "AsiaOne",
+          "url": "https://www.asiaone.com/singapore/koufu-data-breach-eat-app"
+        }
+      ]
+    },
+    {
+      "slug": "sgcarmart",
+      "name": "Sgcarmart and MyCarForum",
+      "date": "2026-12-13",
+      "discovered": "2026-12-05",
+      "industry": "Retail",
+      "count": null,
+      "unit": null,
+      "cause": "unknown",
+      "vendor": null,
+      "data": [
+        "name",
+        "contact",
+        "dob",
+        "address",
+        "vehicle"
+      ],
+      "summary": "The two sites share a membership database. Names, contact details, dates of birth, home addresses and vehicle registration numbers may have been obtained. All passwords were reset as a precaution.",
+      "quip": "One previous owner. Possibly more now.",
+      "seriously": false,
+      "sources": [
+        {
+          "name": "CNA",
+          "url": "https://www.channelnewsasia.com/singapore/sgcarmart-mycarforum-cyber-breach-data-cybersecurity-6713281"
+        }
+      ]
+    },
+    {
+      "slug": "changi-airport",
+      "name": "Changi Airport Group",
+      "date": "2026-12-10",
+      "discovered": "2026-12-06",
+      "industry": "Travel & Transport",
+      "count": 1700000,
+      "unit": "people",
+      "cause": "unknown",
+      "vendor": null,
+      "data": [
+        "passport",
+        "travel"
+      ],
+      "summary": "Personal data tied to flight bookings, including passport information, was extracted from a cloud environment hosting support systems. Flights and critical airport systems were not affected, nor were card or banking details.",
+      "quip": "World's best airport. Your data cleared immigration in record time.",
+      "seriously": false,
+      "sources": [
+        {
+          "name": "CNA",
+          "url": "https://www.channelnewsasia.com/singapore/changi-airport-cybersecurity-data-passport-6688226"
+        },
+        {
+          "name": "Changi Airport Group",
+          "url": "https://www.changiairport.com/en/corporate/our-media-hub/newsroom/2026/cybersecurity-incident.html"
+        }
+      ]
+    },
+    {
+      "slug": "james-cook-university",
+      "name": "James Cook University",
+      "date": "2026-12-10",
+      "discovered": "2026-11-24",
+      "industry": "Education",
+      "count": null,
+      "unit": null,
+      "cause": "unknown",
+      "vendor": null,
+      "data": [
+        "name",
+        "contact",
+        "address",
+        "passport",
+        "nric"
+      ],
+      "summary": "Data on current and former students in Singapore was accessed, possibly including passport, identity card and FIN numbers. The university saw automated queries consistent with an AI agent. It found no evidence of downloads but could not rule them out.",
+      "quip": "The intruder may have used AI. The university did not say if it was cited.",
+      "seriously": false,
+      "sources": [
+        {
+          "name": "The Straits Times via Yahoo",
+          "url": "https://sg.news.yahoo.com/students-data-exposed-unauthorised-access-052413204.html"
+        }
+      ]
+    },
+    {
+      "slug": "atlas-kitchen",
+      "name": "Atlas Kitchen",
+      "date": "2026-12-09",
+      "discovered": "2026-12-01",
+      "industry": "Food & Beverage",
+      "count": 340000,
+      "unit": "people",
+      "cause": "credentials",
+      "vendor": null,
+      "data": [
+        "name",
+        "contact",
+        "orders"
+      ],
+      "summary": "Stolen access credentials were used to pull diner order records from 74 restaurant accounts on the Atlas ordering platform. Names, email addresses, mobile numbers and order details were taken, and scammers have already used them.",
+      "quip": "They know what you ordered. They also know whether you tipped.",
+      "seriously": false,
+      "sources": [
+        {
+          "name": "CNA",
+          "url": "https://www.channelnewsasia.com/singapore/atlas-kitchen-cybersecurity-breach-data-6694886"
+        }
+      ]
+    },
+    {
+      "slug": "the-assembly-place",
+      "name": "The Assembly Place",
+      "date": "2026-12-04",
+      "discovered": null,
+      "industry": "Property",
+      "count": null,
+      "unit": null,
+      "cause": "unknown",
+      "vendor": null,
+      "data": [],
+      "summary": "An unauthorised party accessed the database of its Campus student accommodation website. The company said no NRIC or passport numbers, dates of birth or financial information were involved. It did not list what was.",
+      "quip": "Co-living, now with one more person than expected.",
+      "seriously": false,
+      "sources": [
+        {
+          "name": "EdgeProp via Yahoo",
+          "url": "https://sg.news.yahoo.com/unauthorised-party-accessed-assembly-places-063449923.html"
+        }
+      ]
+    },
+    {
+      "slug": "secura-group",
+      "name": "Secura Group",
+      "date": "2026-12-04",
+      "discovered": "2026-12-01",
+      "industry": "Business Services",
+      "count": 1506,
+      "unit": "people",
+      "cause": "vendor",
+      "vendor": "Reliance Advisory Services",
+      "data": [
+        "name",
+        "nric",
+        "address",
+        "contact",
+        "financial"
+      ],
+      "summary": "A former scrutineering provider's Microsoft 365 was breached and documents were published. They included Secura's 2023 shareholder register, with names, identification numbers, addresses, contact details and shareholdings.",
+      "quip": "Secura is a security company. This one happened at someone else's.",
+      "seriously": false,
+      "sources": [
+        {
+          "name": "Secura Group (SGX filing)",
+          "url": "https://securagroup.com.sg/wp-content/uploads/2026/12/SGL-Gen-Annc-Cybersecurity.pdf"
+        }
+      ]
+    },
+    {
+      "slug": "uob-kay-hian",
+      "name": "UOB Kay Hian",
+      "date": "2026-12-03",
+      "discovered": "2026-11-30",
+      "industry": "Finance",
+      "count": 95000,
+      "unit": "people",
+      "cause": "unknown",
+      "vendor": null,
+      "data": [
+        "financial",
+        "name",
+        "nric",
+        "passport",
+        "contact"
+      ],
+      "summary": "Trading account numbers, balances, holdings and transactions of e-statement clients may have been exposed. So may the names, identity numbers and contact details of some account applicants. The estimate rose from 85,000 to 95,000 on 22 December.",
+      "quip": "Up 12% in under three weeks. Past performance is not indicative of future results.",
+      "seriously": false,
+      "sources": [
+        {
+          "name": "The Straits Times",
+          "url": "https://www.straitstimes.com/business/uob-kay-hian-says-around-10000-more-clients-affected-in-nov-30-data-breach"
+        },
+        {
+          "name": "CNA",
+          "url": "https://www.channelnewsasia.com/singapore/mas-uob-kay-hian-azalea-cybersecurity-financial-institution-6602616"
+        }
+      ]
+    },
+    {
+      "slug": "zero1",
+      "name": "Zero1",
+      "date": "2026-12-03",
+      "discovered": "2026-11-25",
+      "industry": "Telco & Media",
+      "count": null,
+      "unit": null,
+      "cause": "unknown",
+      "vendor": null,
+      "data": [
+        "name",
+        "nric",
+        "dob",
+        "contact",
+        "address"
+      ],
+      "summary": "Names, NRIC numbers, dates of birth, mobile numbers, email addresses and home addresses were compromised. Payment details and account passwords were not.",
+      "quip": "Unlimited data, in a sense.",
+      "seriously": false,
+      "sources": [
+        {
+          "name": "The Straits Times via Yahoo",
+          "url": "https://sg.news.yahoo.com/telco-zero1-reports-data-breach-154000899.html"
+        }
+      ]
+    },
+    {
+      "slug": "azalea",
+      "name": "Azalea",
+      "date": "2026-12-01",
+      "discovered": "2026-11-26",
+      "industry": "Finance",
+      "count": 87000,
+      "unit": "people",
+      "cause": "unknown",
+      "vendor": null,
+      "data": [
+        "name",
+        "contact",
+        "address",
+        "nric",
+        "passport"
+      ],
+      "summary": "An unauthorised party accessed personal information on investors and bondholders. It may include names, contact details, addresses, NRIC, FIN or passport numbers and nationality.",
+      "quip": "Bondholders were promised steady returns. This was not one of them.",
+      "seriously": false,
+      "sources": [
+        {
+          "name": "Azalea",
+          "url": "https://assets.azalea.com.sg/prd/s3fs-public/2026-12/notice_azalea-cybersecurity-incident.pdf"
+        },
+        {
+          "name": "CNA",
+          "url": "https://www.channelnewsasia.com/singapore/mas-uob-kay-hian-azalea-cybersecurity-financial-institution-6602616"
+        }
+      ]
+    },
+    {
+      "slug": "gmp-recruitment",
+      "name": "GMP Recruitment",
+      "date": "2026-11-25",
+      "discovered": null,
+      "industry": "Business Services",
+      "count": 2889,
+      "unit": "people",
+      "cause": "ransomware",
+      "vendor": null,
+      "data": [
+        "name",
+        "nric",
+        "passport",
+        "dob",
+        "address",
+        "financial",
+        "work"
+      ],
+      "summary": "Ransomware hit on 30 March 2026, and data on candidates and employees was offered for sale. It included identity and passport numbers, bank details, salaries and educational certificates. The date shown is when the PDPC published the case.",
+      "quip": "Your CV is finally getting some attention.",
+      "seriously": false,
+      "sources": [
+        {
+          "name": "PDPC",
+          "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-gmp-recruitment-services-s-pte-ltd"
+        }
+      ]
+    },
+    {
+      "slug": "ymca",
+      "name": "YMCA of Singapore",
+      "date": "2026-11-21",
+      "discovered": "2026-10-19",
+      "industry": "Community",
+      "count": 13000,
+      "unit": "people",
+      "cause": "unknown",
+      "vendor": null,
+      "data": [
+        "name",
+        "dob",
+        "contact",
+        "nric"
+      ],
+      "summary": "The Youth For Causes application portal was accessed. Its database held participants' names, birth dates and contact details, plus some full or partial NRIC numbers. Investigators could neither confirm nor rule out that data was taken.",
+      "quip": "It's fun to stay informed.",
+      "seriously": false,
+      "sources": [
+        {
+          "name": "CNA",
+          "url": "https://www.channelnewsasia.com/singapore/ymca-youth-causes-cybersecurity-data-breach-6571441"
+        }
+      ]
+    },
+    {
+      "slug": "agency-for-integrated-care",
+      "name": "Agency for Integrated Care",
+      "date": "2026-11-12",
+      "discovered": "2026-11-10",
+      "industry": "Healthcare",
+      "count": 4064,
+      "unit": "people",
+      "cause": "unknown",
+      "vendor": null,
+      "data": [
+        "name",
+        "contact",
+        "nric"
+      ],
+      "summary": "Names, contact details and NRIC numbers of healthcare and community care staff may have been accessed through the Advance Care Planning system. There was no sign that patient data was affected.",
+      "quip": "Advance planning was in the name of the system.",
+      "seriously": false,
+      "sources": [
+        {
+          "name": "CNA",
+          "url": "https://www.channelnewsasia.com/singapore/aic-cybersecurity-cyber-attack-healthcare-6545671"
+        }
+      ]
+    },
+    {
+      "slug": "dementia-singapore",
+      "name": "Dementia Singapore",
+      "date": "2026-11-11",
+      "discovered": null,
+      "industry": "Healthcare",
+      "count": null,
+      "unit": null,
+      "cause": "vendor",
+      "vendor": "App service provider",
+      "data": [
+        "name",
+        "contact"
+      ],
+      "summary": "Unauthorised notifications were sent to some members of the CARA app on 1 November. Names, email addresses, phone numbers and membership IDs may have been affected. NRIC numbers were not.",
+      "quip": null,
+      "seriously": false,
+      "sources": [
+        {
+          "name": "CNA",
+          "url": "https://www.channelnewsasia.com/singapore/cara-app-dementia-singapore-cybersecurity-incident-6542871"
+        }
+      ]
+    },
+    {
+      "slug": "sats-tappee",
+      "name": "SATS (Tappee)",
+      "date": "2026-11-10",
+      "discovered": null,
+      "industry": "Education",
+      "count": null,
+      "unit": null,
+      "cause": "vendor",
+      "vendor": "Serial Multivision",
+      "data": [
+        "name",
+        "contact",
+        "health"
+      ],
+      "summary": "The school meal app, used in four schools, was breached. Student names, email addresses, financial assistance status and concession card numbers were compromised. A small number of records also held height, weight and allergies.",
+      "quip": null,
+      "seriously": false,
+      "sources": [
+        {
+          "name": "CNA",
+          "url": "https://www.channelnewsasia.com/singapore/school-meal-ordering-app-tappee-sats-data-breach-cybersecurity-6539236"
+        }
+      ]
+    },
+    {
+      "slug": "sph-media",
+      "name": "SPH Media",
+      "date": "2026-11-10",
+      "discovered": "2026-11-04",
+      "industry": "Telco & Media",
+      "count": null,
+      "unit": null,
+      "cause": "flaw",
+      "vendor": null,
+      "data": [
+        "name",
+        "contact",
+        "address"
+      ],
+      "summary": "Five systems were attacked, believed to be by the same threat actor. Mostly email addresses, plus names, mailing addresses and phone numbers, were compromised. SPH Media put it at 9% of its database, but did not give a total.",
+      "quip": "The news was, for once, exclusive.",
+      "seriously": true,
+      "sources": [
+        {
+          "name": "CNA",
+          "url": "https://www.channelnewsasia.com/singapore/sph-media-cyberattack-data-breach-6538681"
+        }
+      ]
+    },
+    {
+      "slug": "fullerton-health",
+      "name": "Fullerton Health",
+      "date": "2026-11-09",
+      "discovered": "2026-10-31",
+      "industry": "Healthcare",
+      "count": 140000,
+      "unit": "records",
+      "cause": "unknown",
+      "vendor": null,
+      "data": [
+        "name",
+        "nric",
+        "dob",
+        "contact",
+        "address"
+      ],
+      "summary": "A server supporting a migrant worker healthcare programme was accessed. It held work pass holders' names, FIN numbers, birth dates, contact details and addresses. About 43,000 of the records were for passes no longer valid.",
+      "quip": "43,000 of the passes had expired. The records had not.",
+      "seriously": false,
+      "sources": [
+        {
+          "name": "CNA",
+          "url": "https://www.channelnewsasia.com/singapore/fullerton-health-cybersecurity-data-incident-work-pass-holder-records-6551586"
+        }
+      ]
+    },
+    {
+      "slug": "our-second-nature",
+      "name": "Our Second Nature",
+      "date": "2026-11-08",
+      "discovered": "2026-11-06",
+      "industry": "Retail",
+      "count": null,
+      "unit": null,
+      "cause": "unknown",
+      "vendor": null,
+      "data": [
+        "name",
+        "contact",
+        "dob",
+        "address",
+        "orders"
+      ],
+      "summary": "The fashion label's backend sales records were breached. Names, contact details, birth dates, delivery addresses and purchase information may have been compromised.",
+      "quip": "Being breached is becoming everyone's second nature.",
+      "seriously": false,
+      "sources": [
+        {
+          "name": "The Straits Times via Yahoo",
+          "url": "https://sg.news.yahoo.com/local-clothing-brand-second-nature-005723486.html"
+        }
+      ]
+    },
+    {
+      "slug": "m1",
+      "name": "M1",
+      "date": "2026-11-06",
+      "discovered": null,
+      "industry": "Telco & Media",
+      "count": null,
+      "unit": null,
+      "cause": "unknown",
+      "vendor": null,
+      "data": [
+        "name",
+        "nric",
+        "dob",
+        "contact",
+        "address"
+      ],
+      "summary": "A breach on 30 October exposed customers' names, NRIC or FIN numbers, dates of birth, mobile numbers, email addresses and home addresses. Payment details and account access were not compromised.",
+      "quip": "Customers were told to be wary of unsolicited emails, by email.",
+      "seriously": true,
+      "sources": [
+        {
+          "name": "CNA",
+          "url": "https://www.channelnewsasia.com/singapore/doctor-anywhere-data-breach-6530871"
+        }
+      ]
+    },
+    {
+      "slug": "doctor-anywhere",
+      "name": "Doctor Anywhere",
+      "date": "2026-11-06",
+      "discovered": null,
+      "industry": "Healthcare",
+      "count": null,
+      "unit": null,
+      "cause": "unknown",
+      "vendor": null,
+      "data": [
+        "name"
+      ],
+      "summary": "Personal data of users was leaked after unauthorised access by an unknown third party. The company said clinical records were not affected. It did not initially say when it happened or how many people were involved.",
+      "quip": "Doctor anywhere. Data everywhere.",
+      "seriously": true,
+      "sources": [
+        {
+          "name": "CNA",
+          "url": "https://www.channelnewsasia.com/singapore/doctor-anywhere-data-breach-6530871"
+        }
+      ]
+    },
+    {
+      "slug": "moneysmart",
+      "name": "MoneySmart",
+      "date": "2026-11-03",
+      "discovered": "2026-10-29",
+      "industry": "Finance",
+      "count": null,
+      "unit": null,
+      "cause": "unknown",
+      "vendor": null,
+      "data": [
+        "name",
+        "contact"
+      ],
+      "summary": "An unauthorised third party copied personal data of some customers in Singapore and Hong Kong. It included names and email addresses that people had shared when comparing or applying for financial products.",
+      "quip": "Compare the best breaches in Singapore.",
+      "seriously": true,
+      "sources": [
+        {
+          "name": "CNA",
+          "url": "https://www.channelnewsasia.com/singapore/moneysmart-data-breach-security-incident-6515356"
+        }
+      ]
+    },
+    {
+      "slug": "singapore-airlines",
+      "name": "Singapore Airlines",
+      "date": "2026-11-03",
+      "discovered": null,
+      "industry": "Travel & Transport",
+      "count": 46000,
+      "unit": "booking records",
+      "cause": "vendor",
+      "vendor": "Amadeus",
+      "data": [
+        "name",
+        "travel",
+        "contact",
+        "passport"
+      ],
+      "summary": "Booking records were accessed at reservation provider Amadeus, exposing names, booking references and itineraries. For about 620 bookings, contact details, travel documents and KrisFlyer numbers may also have been accessed.",
+      "quip": "A great way to fly. A less great way to find out.",
+      "seriously": false,
+      "sources": [
+        {
+          "name": "CNA",
+          "url": "https://www.channelnewsasia.com/singapore/sia-singapore-airlines-amadeus-data-breach-booking-records-6517151"
+        }
+      ]
+    },
+    {
+      "slug": "dcs-card-centre",
+      "name": "DCS Card Centre",
+      "date": "2026-10-26",
+      "discovered": null,
+      "industry": "Finance",
+      "count": 22076,
+      "unit": "people",
+      "cause": "flaw",
+      "vendor": null,
+      "data": [
+        "name",
+        "address",
+        "contact",
+        "passport",
+        "nric",
+        "dob",
+        "financial"
+      ],
+      "summary": "Internal systems were left reachable from the internet after a security control was removed in December 2025. Attackers extracted personal data on 19 February 2026, including some full card numbers without CVV. The date shown is when the PDPC published the case.",
+      "quip": "The CVV remains safe on the back of your card.",
+      "seriously": false,
+      "sources": [
+        {
+          "name": "PDPC",
+          "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-dcs-card-centre-pte-ltd"
+        }
+      ]
+    },
+    {
+      "slug": "alliance-medinet",
+      "name": "Alliance Medinet",
+      "date": "2026-10-24",
+      "discovered": null,
+      "industry": "Healthcare",
+      "count": 110000,
+      "unit": "people",
+      "cause": "unknown",
+      "vendor": null,
+      "data": [
+        "name",
+        "nric",
+        "contact"
+      ],
+      "summary": "A membership database was accessed, affecting people covered through insurers including HSBC Life, Income and Singlife. Names, identification numbers and contact details were potentially compromised. Bank details of seven members may have been too.",
+      "quip": "Third-party administration, in the fullest sense.",
+      "seriously": false,
+      "sources": [
+        {
+          "name": "CNA",
+          "url": "https://www.channelnewsasia.com/singapore/alliance-medinet-alliance-healthcare-group-unauthorised-access-route-secured-data-breach-6496186"
+        }
+      ]
+    },
+    {
+      "slug": "simba",
+      "name": "Simba",
+      "date": "2026-09-25",
+      "discovered": "2026-09-24",
+      "industry": "Telco & Media",
+      "count": 23549,
+      "unit": "people",
+      "cause": "unknown",
+      "vendor": null,
+      "data": [
+        "name",
+        "nric",
+        "dob",
+        "contact"
+      ],
+      "summary": "Names, IC numbers, dates of birth, phone numbers and email addresses of customers were exposed. No card or bank details were involved.",
+      "quip": "Hakuna matata does not apply.",
+      "seriously": false,
+      "sources": [
+        {
+          "name": "Mothership",
+          "url": "https://mothership.sg/2026/09/simba-data-breach-ic-phone-numbers/"
+        }
+      ]
+    },
+    {
+      "slug": "bee-cheng-hiang",
+      "name": "Bee Cheng Hiang",
+      "date": "2026-09-21",
+      "discovered": null,
+      "industry": "Food & Beverage",
+      "count": 95364,
+      "unit": "email addresses",
+      "cause": "human",
+      "vendor": null,
+      "data": [
+        "contact"
+      ],
+      "summary": "A marketing email on 25 April showed members each other's addresses. An employee had used AI to write the mailing script, and one missing bracket grouped each batch together. The PDPC said the AI did not malfunction. The date shown is when the PDPC published the case.",
+      "quip": "One missing bracket. The PDPC published the corrected code, making it the strictest code review in Singapore.",
+      "seriously": false,
+      "sources": [
+        {
+          "name": "PDPC",
+          "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-bee-cheng-hiang-marketing-pte-ltd"
+        }
+      ]
+    },
+    {
+      "slug": "national-cancer-centre",
+      "name": "National Cancer Centre",
+      "date": "2026-09-19",
+      "discovered": "2026-09-18",
+      "industry": "Healthcare",
+      "count": 467,
+      "unit": "people",
+      "cause": "human",
+      "vendor": null,
+      "data": [
+        "contact",
+        "health"
+      ],
+      "summary": "An event invitation used CC instead of BCC, so recipients could see each other's email addresses. The event was for people living with a hereditary cancer condition and their loved ones.",
+      "quip": null,
+      "seriously": true,
+      "sources": [
+        {
+          "name": "AsiaOne",
+          "url": "https://www.asiaone.com/singapore/national-cancer-centre-email-leak"
+        },
+        {
+          "name": "Mothership",
+          "url": "https://mothership.sg/2026/09/national-cancer-centre-email-lapse/"
+        }
+      ]
+    },
+    {
+      "slug": "avelogic",
+      "name": "Avelogic",
+      "date": "2026-09-17",
+      "discovered": null,
+      "industry": "Business Services",
+      "count": null,
+      "unit": null,
+      "cause": "unknown",
+      "vendor": null,
+      "data": [
+        "work"
+      ],
+      "summary": "An HR and payroll system was hit, affecting clients including 48 mosques and four madrasahs. MUIS said the data was recovered, no ransom was paid and there was no evidence that a large amount was taken.",
+      "quip": "\"No evidence that a large amount of data was taken\" is doing a large amount of work.",
+      "seriously": false,
+      "sources": [
+        {
+          "name": "MUIS",
+          "url": "https://www.muis.gov.sg/resources/media-releases/cybersecurity-incident-affecting-avelogic-s-hr-and-payroll-system-and-clients-across-different-sectors/"
+        },
+        {
+          "name": "Mothership",
+          "url": "https://mothership.sg/2026/09/cybersecurity-incident-muis-hr-system/"
+        }
+      ]
+    },
+    {
+      "slug": "national-youth-council",
+      "name": "National Youth Council",
+      "date": "2026-09-03",
+      "discovered": "2026-08-25",
+      "industry": "Government",
+      "count": 600,
+      "unit": "people",
+      "cause": "human",
+      "vendor": null,
+      "data": [
+        "name",
+        "nric"
+      ],
+      "summary": "A file with the names and NRIC numbers of SG Youth Forum participants was sent to a private email address by mistake. The council asked the recipient to delete it, but repeated attempts to reach them failed.",
+      "quip": "No hacker needed. Just autocomplete-level confidence.",
+      "seriously": true,
+      "sources": [
+        {
+          "name": "MCCY",
+          "url": "https://www.mccy.gov.sg/about-us/news-and-resources/safeguards-following-disclosure-of-sg-youth-forum-participants--personal-data/"
+        }
+      ]
+    },
+    {
+      "slug": "love-bonito",
+      "name": "Love, Bonito",
+      "date": "2026-07-30",
+      "discovered": "2026-07-26",
+      "industry": "Retail",
+      "count": null,
+      "unit": null,
+      "cause": "flaw",
+      "vendor": null,
+      "data": [
+        "name",
+        "dob",
+        "contact",
+        "address",
+        "orders",
+        "financial"
+      ],
+      "summary": "A website vulnerability allowed access to some customers' account information. This included names, birth dates, contact details, addresses, order history and partial payment details. It was fixed the same day.",
+      "quip": "Love, Bonito. Regards, unknown third party.",
+      "seriously": true,
+      "sources": [
+        {
+          "name": "Mothership",
+          "url": "https://mothership.sg/2026/07/love-bonito-website-experienced-security-vulnerability-some-customers-personal-info-possibly-exposed/"
+        }
+      ]
+    },
+    {
+      "slug": "singapore-land-authority",
+      "name": "Singapore Land Authority",
+      "date": "2026-07-03",
+      "discovered": null,
+      "industry": "Government",
+      "count": 70000,
+      "unit": "people",
+      "cause": "vendor",
+      "vendor": "IBM",
+      "data": [
+        "name",
+        "nric",
+        "address"
+      ],
+      "summary": "A testing data set in an IBM-managed environment was accessed. It was meant to hold only mock and anonymised data. It also held the real names, NRIC numbers and then property addresses of about 70,000 people. Live systems were not affected.",
+      "quip": "The test data was extremely realistic.",
+      "seriously": false,
+      "sources": [
+        {
+          "name": "Singapore Land Authority",
+          "url": "https://www.sla.gov.sg/news/press-release/security-incident-involving-an-ibm-managed-cloud-environment-/"
+        }
+      ]
+    },
+    {
+      "slug": "pcf-sparkletots",
+      "name": "PCF Sparkletots",
+      "date": "2026-06-01",
+      "discovered": null,
+      "industry": "Education",
+      "count": null,
+      "unit": null,
+      "cause": "vendor",
+      "vendor": "LittleLives",
+      "data": [
+        "name",
+        "nric",
+        "contact"
+      ],
+      "summary": "Part of a pupil management system run by vendor LittleLives was accessed using a compromised account. Pupils' names and identification details, class information, parents' contacts and invoices were involved. The school said there was no confirmation data was viewed or downloaded.",
+      "quip": null,
+      "seriously": true,
+      "sources": [
+        {
+          "name": "The Straits Times via Yahoo",
+          "url": "https://sg.news.yahoo.com/pdpc-investigating-potential-data-breach-112600144.html"
+        },
+        {
+          "name": "The Straits Times via Yahoo",
+          "url": "https://sg.news.yahoo.com/no-banking-details-leaked-pcf-134740694.html"
+        }
+      ]
+    },
+    {
+      "slug": "nus",
+      "name": "National University of Singapore",
+      "date": "2026-05-09",
+      "discovered": null,
+      "industry": "Education",
+      "count": null,
+      "unit": null,
+      "cause": "vendor",
+      "vendor": "Instructure (Canvas)",
+      "data": [
+        "name",
+        "contact"
+      ],
+      "summary": "The Canvas learning platform was hit by a global cyberattack on operator Instructure. NUS said names, email addresses and matriculation numbers were involved. Several other Singapore institutions were also reported affected.",
+      "quip": "NUS noted the exams were already over. Even the hackers missed the deadline.",
+      "seriously": false,
+      "sources": [
+        {
+          "name": "MustShareNews",
+          "url": "https://mustsharenews.com/nus-canvas-global-cyberattack/"
+        }
+      ]
+    },
+    {
+      "slug": "belfor-asia",
+      "name": "BELFOR Asia",
+      "date": "2026-04-19",
+      "discovered": "2026-04-16",
+      "industry": "Business Services",
+      "count": null,
+      "unit": null,
+      "cause": "ransomware",
+      "vendor": null,
+      "data": [
+        "contact"
+      ],
+      "summary": "The INC Ransom group stole data from BELFOR's Asian entities, including personal information, damage documentation and site photographs. The company shut down the affected systems and rebuilt its IT from scratch.",
+      "quip": "BELFOR does disaster recovery. It has now had some practice at home.",
+      "seriously": false,
+      "sources": [
+        {
+          "name": "BELFOR (first notice)",
+          "url": "https://www.belfor.com/sg/en/resources/important-information-following-a-cyberattack-at-belfor-asia/"
+        },
+        {
+          "name": "BELFOR (final report)",
+          "url": "https://www.belfor.com/sg/en/resources/final-report-of-cyber-incident/"
+        }
+      ]
+    }
+  ],
+  "watchlist": [
+    {
+      "name": "Aspial Lifestyle",
+      "date": "2026-12-21",
+      "note": "App user information was extracted. Still checking whether it includes customers' personal data.",
+      "source": {
+        "name": "AsiaOne",
+        "url": "https://www.asiaone.com/money/singapores-aspial-lifestyle-says-app-user-data-exposed-cyber-incident"
+      }
+    },
+    {
+      "name": "MoneyMax",
+      "date": "2026-12-18",
+      "note": "Servers were accessed. Still checking whether personal data was.",
+      "source": {
+        "name": "CNA",
+        "url": "https://www.channelnewsasia.com/singapore/moneymax-beyond-vines-angra-wines-spirits-cybersecurity-6726696"
+      }
+    },
+    {
+      "name": "iChange",
+      "date": "2026-12-06",
+      "note": "Databases were accessed. Still checking whether customer data was.",
+      "source": {
+        "name": "The Straits Times",
+        "url": "https://www.straitstimes.com/business/multi-currency-mobile-wallet-ichange-hit-by-cyber-breach-card-services-remain-down"
+      }
+    },
+    {
+      "name": "Minmed",
+      "date": "2026-11-11",
+      "note": "A teleconsultation and screening system was hit. Clinical records were unaffected; no data types given.",
+      "source": {
+        "name": "CNA",
+        "url": "https://www.channelnewsasia.com/singapore/minmed-cybersecurity-data-breach-healthcare-6542761"
+      }
+    },
+    {
+      "name": "Charles & Keith Group",
+      "date": "2026-09-24",
+      "note": "Incident contained. The extent of any data impact was still being investigated.",
+      "source": {
+        "name": "Charles & Keith",
+        "url": "https://www.charleskeithgroup.com/news/update-7f3k9m2x8q/"
+      }
+    },
+    {
+      "name": "Boustead Singapore",
+      "date": "2026-09-18",
+      "note": "An overseas unit was hit and the PDPC notified. No personal data details given.",
+      "source": {
+        "name": "The Edge via Yahoo",
+        "url": "https://sg.finance.yahoo.com/news/boustead-singapore-says-overseas-business-155028360.html"
+      }
+    },
+    {
+      "name": "Global Schools Group",
+      "date": "2026-06-11",
+      "note": "Incident confirmed and the PDPC is investigating. Hackers' claims about what was taken are not confirmed by the group.",
+      "source": {
+        "name": "The Straits Times via Yahoo",
+        "url": "https://sg.news.yahoo.com/pdpc-investigate-cyber-security-incident-094000374.html"
+      }
+    },
+    {
+      "name": "Trio-Tech International",
+      "date": "2026-03-20",
+      "note": "Ransomware at a Singapore subsidiary led to company data being disclosed. It was still working out what was involved.",
+      "source": {
+        "name": "The Register",
+        "url": "https://www.theregister.com/security/2026/03/23/chip-tester-shrugged-off-ransomware-then-came-the-leak/5227425"
+      }
+    },
+    {
+      "name": "Enviro-Hub Holdings",
+      "date": "2026-01-26",
+      "note": "Servers were accessed and the PDPC notified. No personal data details given.",
+      "source": {
+        "name": "The Edge via Yahoo",
+        "url": "https://sg.finance.yahoo.com/news/enviro-hub-suffers-cyberattack-015034071.html"
+      }
+    }
+  ],
+  "fines": [
+    {
+      "name": "Rajah & Tann",
+      "date": "2026-11-25",
+      "amount": 247000,
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-rajah-tann-singapore-llp"
+    },
+    {
+      "name": "Courts",
+      "date": "2026-10-26",
+      "amount": 178000,
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-courts-singapore-pte-ltd"
+    },
+    {
+      "name": "KLP",
+      "date": "2026-10-26",
+      "amount": 17500,
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-klp-llp"
+    },
+    {
+      "name": "People Central",
+      "date": "2026-01-08",
+      "amount": 17500,
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-people-central-pte-ltd"
+    }
+  ]
+}

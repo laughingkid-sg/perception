@@ -1,6 +1,6 @@
 # Perception apps
 
-This repository contains seven applications, a shared application launcher, a navigation page, and a platform-neutral static deployment bundle managed through one npm workspace:
+This repository contains eight applications, a shared application launcher, a navigation page, and a platform-neutral static deployment bundle managed through one npm workspace:
 
 - `compound-interest-calculator`
 - `housing-affordability-calculator`
@@ -9,6 +9,7 @@ This repository contains seven applications, a shared application launcher, a na
 - `us-compensation-compare`
 - `sg-electricity-savings-calculator`
 - `byd-marathon-aid-stations`
+- `sg-breach-tracker`
 
 ## Requirements
 
@@ -33,6 +34,7 @@ npm run dev:trading
 npm run dev:compensation
 npm run dev:electricity
 npm run dev:marathon
+npm run dev:breaches
 npm run dev:navigation
 ```
 
@@ -62,6 +64,7 @@ The combined static site is written to `dist/` with this URL structure:
 - `/us-compensation-compare/`
 - `/sg-electricity-savings-calculator/`
 - `/byd-marathon-aid-stations/`
+- `/sg-breach-tracker/`
 - `/_shared/app-navigation.js` — the independently built React application launcher
 
 The assembler injects the shared launcher into each compiled application's `index.html`. The launcher renders inside a Shadow DOM to isolate its styles from every application. Because it is built and cached separately, launcher-only changes do not require rebuilding unchanged applications.
