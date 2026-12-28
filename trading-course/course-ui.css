@@ -12,7 +12,7 @@
 
 .article h2,
 .article h3 {
-  scroll-margin-top: 5.5rem;
+  scroll-margin-top: calc(5.5rem + var(--perception-launcher-height, 0px));
 }
 
 .section-heading {

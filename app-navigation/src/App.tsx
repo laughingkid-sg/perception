@@ -82,6 +82,18 @@ export function App({ host }: { host: HTMLElement }) {
     savePreferences({ collapsed, position });
   }, [collapsed, host, position]);
 
+  // Applications offset anything pinned to the top of the window by this height.
+  useEffect(() => {
+    const observer = new ResizeObserver(() => {
+      document.documentElement.style.setProperty(
+        '--perception-launcher-height',
+        `${host.offsetHeight}px`,
+      );
+    });
+    observer.observe(host);
+    return () => observer.disconnect();
+  }, [host]);
+
   useEffect(() => {
     const handleResize = () => {
       setPosition((current) => clampPosition(current, getViewport(), orbDiameter, orbMargin));

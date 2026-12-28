@@ -108,7 +108,7 @@
 
 .site-header {
   position: sticky;
-  top: 0;
+  top: var(--perception-launcher-height, 0px);
   z-index: 40;
   border-bottom: 1px solid rgb(255 255 255 / 10%);
   background: rgb(23 32 29 / 94%);
