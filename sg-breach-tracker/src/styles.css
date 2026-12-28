@@ -145,9 +145,12 @@ h3{font:500 1.3rem/1.25 var(--serif);letter-spacing:-.015em;margin:0;text-wrap:b
 .escalated{margin-top:1.5rem;padding:1rem 1.2rem;border:2px solid var(--ink);border-radius:6px}
 .escalated.level-money{border-color:var(--red)}
 .escalated p{margin-top:.5rem}
-.red-hero{background:var(--red);color:#fff}
-.red-hero .lede{color:#fff}
-.red-total{font:500 clamp(3rem,12vw,6.5rem)/1.05 var(--mono);letter-spacing:-.06em;margin-top:2rem}
+.red-hero{background:var(--red);color:#fff;padding-block:clamp(1.75rem,4vw,2.5rem)}
+.red-hero .wrap{display:grid;grid-template-columns:1.25fr 1fr;gap:1.5rem 4rem;align-items:center}
+.red-hero h1{font-size:clamp(2rem,4.5vw,2.75rem)}
+.red-hero .lede{color:#fff;font-size:1.05rem;margin-top:.6rem}
+.red-total{font:500 clamp(2.4rem,6vw,3.5rem)/1.1 var(--mono);letter-spacing:-.06em}
+.red-total+p{font-size:.95rem;margin-top:.3rem}
 .rung{display:inline-grid;place-items:center;flex:none;width:2.2rem;height:2.2rem;border-radius:4px;font:500 1.15rem/1 var(--mono);background:#fff;border:1px solid var(--ink)}
 .level-money .rung{border-color:var(--red)}
 .ladder{list-style:none;padding:0;margin:1.5rem 0 0;border-top:1px solid var(--ink)}
@@ -164,4 +167,4 @@ h3{font:500 1.3rem/1.25 var(--serif);letter-spacing:-.015em;margin:0;text-wrap:b
 .loss small{font-size:.95rem;color:var(--muted)}
 .incident-quip{font:500 1.1rem/1.45 var(--serif)}
 .incident-links{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;margin-top:auto;padding-top:.4rem;font-size:.95rem}
-@media(max-width:760px){.incidents{grid-template-columns:1fr}.alert-more{margin-left:0;width:100%}}
+@media(max-width:760px){.red-hero .wrap,.incidents{grid-template-columns:1fr}.alert-more{margin-left:0;width:100%}}

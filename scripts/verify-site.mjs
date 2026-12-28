@@ -36,7 +36,7 @@ async function verifyLocalReferences(htmlPath) {
     if (!pathname || pathname === './') continue;
 
     const target = path.resolve(path.dirname(htmlPath), pathname);
-    if (!target.startsWith(`${outputDirectory}${path.sep}`)) {
+    if (target !== outputDirectory && !target.startsWith(`${outputDirectory}${path.sep}`)) {
       throw new Error(`Reference leaves the deployment bundle: ${reference}`);
     }
 
@@ -69,5 +69,12 @@ for (const application of applications) {
   await verifyLocalReferences(applicationIndex);
 }
 
+const termsPath = path.join(outputDirectory, 'terms', 'index.html');
+await requirePath(termsPath, 'Terms of use page');
+if (!navigationHtml.includes('href="./terms/"')) {
+  throw new Error('Navigation page does not link to the terms of use.');
+}
+
 await verifyLocalReferences(navigationPath);
+await verifyLocalReferences(termsPath);
 console.log(`Verified navigation and local assets for ${applications.length} applications.`);

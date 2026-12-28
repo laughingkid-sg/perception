@@ -65,6 +65,7 @@ The combined static site is written to `dist/` with this URL structure:
 - `/sg-electricity-savings-calculator/`
 - `/byd-marathon-aid-stations/`
 - `/sg-breach-tracker/`
+- `/terms/` — terms of use, linked from the home page and from a footer the launcher adds to every application
 - `/_shared/app-navigation.js` — the independently built React application launcher
 
 The assembler injects the shared launcher into each compiled application's `index.html`. The launcher renders inside a Shadow DOM to isolate its styles from every application. Because it is built and cached separately, launcher-only changes do not require rebuilding unchanged applications.
