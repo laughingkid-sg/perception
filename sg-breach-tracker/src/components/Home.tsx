@@ -122,7 +122,7 @@ export function Home() {
               Last reset by{' '}
               {latest.map((breach, index) => (
                 <span key={breach.slug}>
-                  {index > 0 && ' and '}<a href={breachHref(breach)}>{breach.name}</a>
+                  {index > 0 && (index === latest.length - 1 ? ' and ' : ', ')}<a href={breachHref(breach)}>{breach.name}</a>
                 </span>
               ))}, {formatDate(latestDate)}.<br />
               Longest streak since our first entry: {streak} days.
