@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "critical": [
     {
       "level": "money",
@@ -60,6 +60,78 @@
     }
   ],
   "breaches": [
+    {
+      "slug": "singapore-pools",
+      "name": "Singapore Pools",
+      "date": "2026-12-29",
+      "discovered": "2026-12-26",
+      "industry": "Gaming",
+      "count": 494000,
+      "unit": "people",
+      "cause": "unknown",
+      "vendor": null,
+      "data": [
+        "name",
+        "nric",
+        "address",
+        "dob"
+      ],
+      "summary": "A system used to verify customers' identities was accessed. Names, identification numbers, home addresses, dates of birth and nationalities were compromised, and about 500 verification documents were accessed. People who verified through Singpass were not affected. There was no evidence that betting accounts, passwords or balances were compromised.",
+      "quip": "The one draw where almost half a million people got picked.",
+      "seriously": false,
+      "sources": [
+        {
+          "name": "The Straits Times",
+          "url": "https://www.straitstimes.com/singapore/singapore-pools-becomes-latest-victim-of-data-breach-almost-500k-customers-data-compromised"
+        }
+      ]
+    },
+    {
+      "slug": "endowus",
+      "name": "Endowus",
+      "date": "2026-12-29",
+      "discovered": "2026-12-24",
+      "industry": "Finance",
+      "count": null,
+      "unit": null,
+      "cause": "vendor",
+      "vendor": "Nightfall",
+      "data": [
+        "name",
+        "contact",
+        "financial"
+      ],
+      "summary": "An unauthorised party used the access of Nightfall, a vendor that helps detect and protect sensitive information, to download files from Endowus' internal document storage. They included names, email addresses, broker account numbers and amounts invested. Endowus found no sign that customer accounts were accessed, and no passwords in the files it reviewed.",
+      "quip": "Hired to help detect sensitive information. Someone else detected it too.",
+      "seriously": false,
+      "sources": [
+        {
+          "name": "CNA",
+          "url": "https://www.channelnewsasia.com/singapore/endowus-data-breach-personal-information-funds-6740586"
+        }
+      ]
+    },
+    {
+      "slug": "ihh-healthcare",
+      "name": "IHH Healthcare",
+      "date": "2026-12-29",
+      "discovered": null,
+      "industry": "Healthcare",
+      "count": null,
+      "unit": null,
+      "cause": "unknown",
+      "vendor": null,
+      "data": [],
+      "summary": "Some websites of the group and its entities were accessed, including information sent through contact and feedback forms. IHH did not say which types of data were involved, and has notified potentially affected people. It said the affected websites do not include those of its Singapore hospitals.",
+      "quip": "The affected websites do not include the Singapore hospitals' ones. Those are offline anyway.",
+      "seriously": false,
+      "sources": [
+        {
+          "name": "CNA",
+          "url": "https://www.channelnewsasia.com/singapore/gleneagles-mount-elizabeth-parkway-east-hospital-data-breach-ihh-healthcare-6740831"
+        }
+      ]
+    },
     {
       "slug": "mount-alvernia-hospital",
       "name": "Mount Alvernia Hospital",
@@ -1287,6 +1359,15 @@
     }
   ],
   "watchlist": [
+    {
+      "name": "Action for AIDS Singapore",
+      "date": "2026-12-29",
+      "note": "Received a ransom demand claiming data was taken from its testing registration systems. It is still checking the claim, and is notifying affected clients in the meantime.",
+      "source": {
+        "name": "CNA",
+        "url": "https://www.channelnewsasia.com/singapore/action-aids-singapore-receives-ransom-demand-over-alleged-data-breach-6741216"
+      }
+    },
     {
       "name": "Aspial Lifestyle",
       "date": "2026-12-21",
