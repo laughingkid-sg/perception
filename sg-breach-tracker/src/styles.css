@@ -41,6 +41,7 @@ section,article.wrap{padding-block:clamp(2.5rem,6vw,4rem)}
 .stats dd{margin:0;font:500 1.9rem/1.2 var(--mono);letter-spacing:-.03em}
 .stats dt{color:var(--muted);font-size:.92rem;line-height:1.4}
 .sub{color:var(--muted);margin-top:.4rem}
+.record{margin-top:.8rem}
 .note{color:var(--muted);font-size:.92rem;margin-top:1.5rem;max-width:44rem}
 .chart{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(.25rem,1.2vw,1rem);height:17rem;margin-top:2rem;padding-bottom:1.8rem;position:relative}
 .chart::after{content:"";position:absolute;inset:auto 0 1.8rem;border-top:1px solid var(--ink)}

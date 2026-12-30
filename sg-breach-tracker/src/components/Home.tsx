@@ -126,8 +126,7 @@ export function Home() {
                   {index > 0 && (index === latest.length - 1 ? ' and ' : ', ')}<a href={breachHref(breach)}>{breach.name}</a>
                 </span>
               ))}, {formatDate(latestDate)}.<br />
-              Longest streak since our first entry: {streak} days.<br />
-              Longest back-to-back run: {run.days} days in a row, {formatDate(run.from)} to {formatDate(run.to)}.
+              Longest streak since our first entry: {streak} days.
             </p>
             <p className="sign-note">
               If this number looks impressive, we probably haven’t updated the site.
@@ -151,6 +150,9 @@ export function Home() {
         <div className="wrap">
           <h2>Breaches by month</h2>
           <p className="sub">Number disclosed in 2026. {peak.name} leads with {peak.count}.</p>
+          <p className="record">
+            <strong>Longest back-to-back run: {run.days} days in a row, {formatDate(run.from)} to {formatDate(run.to)}.</strong>
+          </p>
           <div aria-label="Breaches disclosed per month in 2026" className="chart" role="list">
             {months.map((month) => (
               <div aria-label={`${month.name}: ${month.tip}`} className="col" data-tip={month.tip}
