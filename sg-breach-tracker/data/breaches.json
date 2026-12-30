@@ -61,6 +61,29 @@
   ],
   "breaches": [
     {
+      "slug": "nhg-health-healthier-sg",
+      "name": "NHG Health (Healthier SG data)",
+      "date": "2026-12-30",
+      "discovered": "2026-12-22",
+      "industry": "Healthcare",
+      "count": 246000,
+      "unit": "people",
+      "cause": "flaw",
+      "vendor": null,
+      "data": [
+        "health"
+      ],
+      "summary": "A second set of data from the incident disclosed on 24 December. Healthier SG information was also accessed, including blood pressure, glucose and cholesterol readings, health goals and vaccination information. These people are among the 1.1 million announced earlier. Clinical medical records are held separately and were not accessed.",
+      "quip": "The sequel arrived before New Year.",
+      "seriously": false,
+      "sources": [
+        {
+          "name": "CNA",
+          "url": "https://www.channelnewsasia.com/singapore/nhg-health-cybersecurity-incident-data-breach-6742701"
+        }
+      ]
+    },
+    {
       "slug": "ntuc-health",
       "name": "NTUC Health",
       "date": "2026-12-30",
@@ -200,17 +223,13 @@
         "nric",
         "health"
       ],
-      "summary": "Someone accessed the system NHG Health uses to manage administrative contact with patients. Names, contact details, NRIC numbers, ages and administrative codes for chronic diseases were involved. Medical records and bank details are held separately and were not accessed. The Health Minister said there was no evidence so far that data was downloaded. On 30 December, NHG Health added that Healthier SG information of about 246,000 of those people was also accessed, including screening results, health goals and vaccination information.",
-      "quip": "Announced on Christmas Eve. The sequel arrived before New Year.",
+      "summary": "Someone accessed the system NHG Health uses to manage administrative contact with patients. Names, contact details, NRIC numbers, ages and administrative codes for chronic diseases were involved. Medical records and bank details are held separately and were not accessed. The Health Minister said there was no evidence so far that data was downloaded.",
+      "quip": "Announced on Christmas Eve. It was not on anyone's list.",
       "seriously": false,
       "sources": [
         {
           "name": "CNA",
           "url": "https://www.channelnewsasia.com/singapore/nhg-cybersecurity-incident-personal-data-synpaxe-6735791"
-        },
-        {
-          "name": "CNA (30 December update)",
-          "url": "https://www.channelnewsasia.com/singapore/nhg-health-cybersecurity-incident-data-breach-6742701"
         }
       ]
     },
