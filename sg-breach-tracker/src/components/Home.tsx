@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import {
-  breaches, causes, critical, dataTypes, daysSince, filterBreaches, fines, groupBreaches, longestStreak,
+  breaches, causes, critical, dataTypes, daysSince, filterBreaches, fines, groupBreaches, backToBack, longestStreak,
   totalExposed, type SortKey,
 } from '../breaches';
 import {
@@ -19,6 +19,7 @@ const total = totalExposed(breaches);
 const latestDate = breaches[0].date;
 const latest = breaches.filter((b) => b.date === latestDate);
 const streak = longestStreak(breaches);
+const run = backToBack(breaches);
 const months = Array.from({ length: 12 }, (_, index) => {
   const list = breaches.filter((b) => Number(b.date.slice(5, 7)) === index + 1);
   const exposed = totalExposed(list);
@@ -149,6 +150,9 @@ export function Home() {
         <div className="wrap">
           <h2>Breaches by month</h2>
           <p className="sub">Number disclosed in 2026. {peak.name} leads with {peak.count}.</p>
+          <p className="record">
+            <strong>Longest back-to-back run: {run.days} days in a row, {formatDate(run.from)} to {formatDate(run.to)}.</strong>
+          </p>
           <div aria-label="Breaches disclosed per month in 2026" className="chart" role="list">
             {months.map((month) => (
               <div aria-label={`${month.name}: ${month.tip}`} className="col" data-tip={month.tip}

@@ -6,6 +6,7 @@ A deadpan tracker of data breaches disclosed in Singapore in 2026. Inspired by [
 
 Add an entry to `breaches` in `data/breaches.json`, update `updated`, then run `npm test --workspace=sg-breach-tracker`.
 
+- A follow-up that discloses another set of data gets its own entry, dated when it was disclosed, even if the people overlap with the first.
 - `count` and `unit` are `null` when no overall figure was given. The app shows a redaction bar.
 - `date` is when the breach was disclosed. `discovered` can be `null`.
 - `cause` and `data` use the keys in `src/breaches.ts`.

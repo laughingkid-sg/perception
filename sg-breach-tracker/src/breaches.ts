@@ -101,6 +101,19 @@ export const daysBetween = (from: string, to: string) => dayNumber(to) - dayNumb
 export const daysSince = (iso: string, now = Date.now()) =>
   Math.max(0, Math.floor(now / 864e5 - dayNumber(iso)));
 
+/** The longest run of consecutive days with a disclosure. Ties go to the latest run. */
+export function backToBack(list: Breach[]) {
+  let best = { days: 0, from: '', to: '' };
+  let run = best;
+  for (const date of [...new Set(list.map((b) => b.date))].sort()) {
+    run = run.days && daysBetween(run.to, date) === 1
+      ? { days: run.days + 1, from: run.from, to: date }
+      : { days: 1, from: date, to: date };
+    if (run.days >= best.days) best = run;
+  }
+  return best;
+}
+
 export const slugify = (text: string) =>
   text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 export const totalExposed = (list: Breach[]) =>

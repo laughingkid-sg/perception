@@ -6,7 +6,7 @@ import { CodeRed } from './components/CodeRed';
 import { formatDate } from './components/shared';
 
 const siteName = 'Singapore Breach Tracker';
-const links = [['', 'Home'], ['code-red', 'Code Red'], ['organisations', 'Organisations'], ['industries', 'Industries'], ['about', 'About']];
+const links = [['code-red', 'Code Red'], ['', 'Home'], ['organisations', 'Organisations'], ['industries', 'Industries'], ['about', 'About']];
 
 function resolve(section: string, slug?: string): { page: ReactNode; title?: string } {
   if (section === '') return { page: <Home /> };

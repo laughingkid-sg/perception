@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
-  breaches, causes, critical, dataTypes, daysBetween, daysSince, filterBreaches, longestStreak, updated, watchlist,
+  backToBack, breaches, causes, critical, dataTypes, daysBetween, daysSince, filterBreaches, longestStreak, updated, watchlist,
 } from '../src/breaches.ts';
 
 test('every breach is complete and sourced', () => {
@@ -29,6 +29,15 @@ test('days roll over at midnight Singapore time', () => {
   assert.equal(daysSince('2026-12-24', Date.parse('2026-12-24T23:59:00+08:00')), 0);
   assert.equal(daysSince('2026-12-24', Date.parse('2026-12-25T00:00:00+08:00')), 1);
   assert.equal(longestStreak([]), 0);
+});
+
+test('counts consecutive days with a disclosure', () => {
+  const on = (...dates: string[]) => backToBack(dates.map((date) => ({ ...breaches[0], date })));
+  assert.equal(on().days, 0);
+  assert.deepEqual(on('2026-11-30', '2026-12-01', '2026-12-01', '2026-12-02', '2026-12-04'), {
+    days: 3, from: '2026-11-30', to: '2026-12-02',
+  });
+  assert.equal(on('2026-01-01', '2026-01-02', '2026-03-01', '2026-03-02').to, '2026-03-02');
 });
 
 test('filters by name and industry, and sorts undisclosed counts last', () => {
