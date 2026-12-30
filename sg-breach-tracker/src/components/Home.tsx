@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import {
-  breaches, causes, critical, dataTypes, daysSince, filterBreaches, fines, groupBreaches, longestStreak,
+  breaches, causes, critical, dataTypes, daysSince, filterBreaches, fines, groupBreaches, backToBack, longestStreak,
   totalExposed, type SortKey,
 } from '../breaches';
 import {
@@ -19,6 +19,7 @@ const total = totalExposed(breaches);
 const latestDate = breaches[0].date;
 const latest = breaches.filter((b) => b.date === latestDate);
 const streak = longestStreak(breaches);
+const run = backToBack(breaches);
 const months = Array.from({ length: 12 }, (_, index) => {
   const list = breaches.filter((b) => Number(b.date.slice(5, 7)) === index + 1);
   const exposed = totalExposed(list);
@@ -125,7 +126,8 @@ export function Home() {
                   {index > 0 && (index === latest.length - 1 ? ' and ' : ', ')}<a href={breachHref(breach)}>{breach.name}</a>
                 </span>
               ))}, {formatDate(latestDate)}.<br />
-              Longest streak since our first entry: {streak} days.
+              Longest streak since our first entry: {streak} days.<br />
+              Longest back-to-back run: {run.days} days in a row, {formatDate(run.from)} to {formatDate(run.to)}.
             </p>
             <p className="sign-note">
               If this number looks impressive, we probably haven’t updated the site.
