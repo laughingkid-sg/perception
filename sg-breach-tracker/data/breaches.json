@@ -61,6 +61,32 @@
   ],
   "breaches": [
     {
+      "slug": "singapore-police-force",
+      "name": "Singapore Police Force",
+      "date": "2026-12-30",
+      "discovered": "2026-12-26",
+      "industry": "Government",
+      "count": 200,
+      "unit": "people",
+      "cause": "flaw",
+      "vendor": null,
+      "data": [
+        "name",
+        "nric",
+        "dob",
+        "contact"
+      ],
+      "summary": "More than 200 people had their data accessed through two police e-services: EDDIES, for driver records, and SONAR, for suspicious transaction reports. It included names, NRIC numbers and dates of birth, plus driving licence details and suspensions on EDDIES, and email and company addresses on SONAR. The police said the system vendor had misconfigured both platforms.",
+      "quip": "The first unauthorised access was on 5 October. The police detected it on Boxing Day.",
+      "seriously": false,
+      "sources": [
+        {
+          "name": "The Straits Times",
+          "url": "https://www.straitstimes.com/singapore/personal-data-of-more-than-200-people-compromised-in-police-e-services-breach"
+        }
+      ]
+    },
+    {
       "slug": "nhg-health-healthier-sg",
       "name": "NHG Health (Healthier SG data)",
       "date": "2026-12-30",
@@ -1408,6 +1434,15 @@
     }
   ],
   "watchlist": [
+    {
+      "name": "Thomson Medical",
+      "date": "2026-12-30",
+      "note": "IT systems were accessed. It has not said what data was involved or how many people were affected. Hospital operations are unaffected.",
+      "source": {
+        "name": "The Straits Times",
+        "url": "https://www.straitstimes.com/singapore/thomson-medical-latest-to-suffer-cyberbreach-says-investigations-under-way"
+      }
+    },
     {
       "name": "Action for AIDS Singapore",
       "date": "2026-12-29",
