@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "critical": [
     {
       "level": "money",
@@ -60,6 +60,32 @@
     }
   ],
   "breaches": [
+    {
+      "slug": "ntuc-health",
+      "name": "NTUC Health",
+      "date": "2026-12-30",
+      "discovered": "2026-12-18",
+      "industry": "Healthcare",
+      "count": 4000,
+      "unit": "profiles",
+      "cause": "unknown",
+      "vendor": null,
+      "data": [
+        "name",
+        "nric",
+        "contact",
+        "dob"
+      ],
+      "summary": "The visitor management system at NTUC Health's six nursing homes was accessed. Profiles of clients, visitors and staff may have been exposed, including names, NRIC numbers, phone numbers and birth dates. It said the system holds no clinical, medical or financial records.",
+      "quip": null,
+      "seriously": false,
+      "sources": [
+        {
+          "name": "CNA",
+          "url": "https://www.channelnewsasia.com/singapore/ntuc-health-nursing-homes-data-breach-cybersecurity-6742681"
+        }
+      ]
+    },
     {
       "slug": "singapore-pools",
       "name": "Singapore Pools",
@@ -174,13 +200,17 @@
         "nric",
         "health"
       ],
-      "summary": "Someone accessed the system NHG Health uses to manage administrative contact with patients. Names, contact details, NRIC numbers, ages and administrative codes for chronic diseases were involved. Medical records and bank details are held separately and were not accessed. The Health Minister said there was no evidence so far that data was downloaded.",
-      "quip": "Announced on Christmas Eve. It was not on anyone's list.",
+      "summary": "Someone accessed the system NHG Health uses to manage administrative contact with patients. Names, contact details, NRIC numbers, ages and administrative codes for chronic diseases were involved. Medical records and bank details are held separately and were not accessed. The Health Minister said there was no evidence so far that data was downloaded. On 30 December, NHG Health added that Healthier SG information of about 246,000 of those people was also accessed, including screening results, health goals and vaccination information.",
+      "quip": "Announced on Christmas Eve. The sequel arrived before New Year.",
       "seriously": false,
       "sources": [
         {
           "name": "CNA",
           "url": "https://www.channelnewsasia.com/singapore/nhg-cybersecurity-incident-personal-data-synpaxe-6735791"
+        },
+        {
+          "name": "CNA (30 December update)",
+          "url": "https://www.channelnewsasia.com/singapore/nhg-health-cybersecurity-incident-data-breach-6742701"
         }
       ]
     },
