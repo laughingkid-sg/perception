@@ -159,6 +159,30 @@
       ]
     },
     {
+      "slug": "action-for-aids-singapore",
+      "name": "Action for AIDS Singapore",
+      "date": "2026-12-29",
+      "discovered": null,
+      "industry": "Healthcare",
+      "count": 2100,
+      "unit": "people",
+      "cause": "unknown",
+      "vendor": null,
+      "data": [
+        "contact",
+        "health"
+      ],
+      "summary": "The charity received a ransom demand from someone claiming to have taken client data. The registration system involved holds mobile numbers or email addresses for about 2,100 people. Test results, sexual health information and demographic details may also have been compromised. Names and NRIC numbers are not routinely collected. It said the number of people actually affected has not been established.",
+      "quip": null,
+      "seriously": false,
+      "sources": [
+        {
+          "name": "The Straits Times via Yahoo",
+          "url": "https://sg.news.yahoo.com/action-aids-singapore-data-breach-055921120.html"
+        }
+      ]
+    },
+    {
       "slug": "singapore-pools",
       "name": "Singapore Pools",
       "date": "2026-12-29",
@@ -1464,15 +1488,6 @@
       "source": {
         "name": "The Straits Times",
         "url": "https://www.straitstimes.com/singapore/thomson-medical-latest-to-suffer-cyberbreach-says-investigations-under-way"
-      }
-    },
-    {
-      "name": "Action for AIDS Singapore",
-      "date": "2026-12-29",
-      "note": "Received a ransom demand claiming client data was taken. The registration system involved holds mobile numbers or email addresses for about 2,100 people. It says the number actually affected, if any, has not been established.",
-      "source": {
-        "name": "The Straits Times via Yahoo",
-        "url": "https://sg.news.yahoo.com/action-aids-singapore-data-breach-055921120.html"
       }
     },
     {
