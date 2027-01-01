@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "critical": [
     {
       "level": "money",
@@ -60,6 +60,29 @@
     }
   ],
   "breaches": [
+    {
+      "slug": "pick-network",
+      "name": "Pick! Network",
+      "date": "2026-12-31",
+      "discovered": "2026-12-28",
+      "industry": "Government",
+      "count": 274,
+      "unit": "records",
+      "cause": "unknown",
+      "vendor": null,
+      "data": [
+        "contact"
+      ],
+      "summary": "An integration system at the parcel locker operator, which is owned by IMDA, was accessed. The data was in 224 parcel transaction records and 50 driver records, and included mobile numbers and email addresses. Pick! Network said no payment details or other personal details were exposed.",
+      "quip": "The parcels were in lockers. The phone numbers were not.",
+      "seriously": true,
+      "sources": [
+        {
+          "name": "The Straits Times",
+          "url": "https://www.straitstimes.com/singapore/pick-network-hit-by-cyberbreach"
+        }
+      ]
+    },
     {
       "slug": "singapore-police-force",
       "name": "Singapore Police Force",
