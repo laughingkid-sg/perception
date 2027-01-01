@@ -1482,12 +1482,30 @@
   ],
   "watchlist": [
     {
+      "name": "Cordlife",
+      "date": "2026-12-31",
+      "note": "A business application was accessed. Still checking whether data was compromised. A seller online claims to have records of 513 people, which Cordlife has not confirmed.",
+      "source": {
+        "name": "The Straits Times via Yahoo",
+        "url": "https://sg.news.yahoo.com/cordlife-hit-cyberbreach-data-offered-105238644.html"
+      }
+    },
+    {
       "name": "Thomson Medical",
       "date": "2026-12-30",
       "note": "IT systems were accessed. It has not said what data was involved or how many people were affected. Hospital operations are unaffected.",
       "source": {
         "name": "The Straits Times",
         "url": "https://www.straitstimes.com/singapore/thomson-medical-latest-to-suffer-cyberbreach-says-investigations-under-way"
+      }
+    },
+    {
+      "name": "NTUC LearningHub",
+      "date": "2026-12-29",
+      "note": "A service provider was hit, not its own systems. A notice circulating online says learners' names and course details were affected. NTUC LearningHub has only confirmed the incident and is still assessing the impact.",
+      "source": {
+        "name": "Stomp",
+        "url": "https://www.stomp.sg/trending-now/ntuc-learninghub-confirms-cybersecurity-incident-involving-third-party-provider-learners-data-may-be"
       }
     },
     {
