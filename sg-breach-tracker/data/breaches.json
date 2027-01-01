@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "critical": [
     {
       "level": "money",
@@ -60,6 +60,60 @@
     }
   ],
   "breaches": [
+    {
+      "slug": "mhc-medical-network",
+      "name": "MHC Medical Network",
+      "date": "2026-12-31",
+      "discovered": "2026-12-24",
+      "industry": "Healthcare",
+      "count": null,
+      "unit": null,
+      "cause": "unknown",
+      "vendor": null,
+      "data": [
+        "name",
+        "nric",
+        "contact",
+        "financial",
+        "health"
+      ],
+      "summary": "Applications used to manage members' healthcare benefits were accessed. Income Insurance, MSIG and Prudential have all warned customers. For Income customers, the data may include names, NRIC numbers, contact details, bank account numbers, claims and medical diagnoses. MHC said the data involved varies by member, and that it has found no sign of it online.",
+      "quip": "Contained the same day. Announced a week later.",
+      "seriously": true,
+      "sources": [
+        {
+          "name": "MHC Medical Network",
+          "url": "https://hmimanagedhealthcare.com/cyber-incident"
+        },
+        {
+          "name": "Goody Feed",
+          "url": "https://goodyfeed.com/income-insurance-msig-prudential-issue-data-breach-alerts-after-cyberattack-on-healthcare-service-provider/"
+        }
+      ]
+    },
+    {
+      "slug": "pick-network",
+      "name": "Pick! Network",
+      "date": "2026-12-31",
+      "discovered": "2026-12-28",
+      "industry": "Government",
+      "count": 274,
+      "unit": "records",
+      "cause": "unknown",
+      "vendor": null,
+      "data": [
+        "contact"
+      ],
+      "summary": "An integration system at the parcel locker operator, which is owned by IMDA, was accessed. The data was in 224 parcel transaction records and 50 driver records, and included mobile numbers and email addresses. Pick! Network said no payment details or other personal details were exposed.",
+      "quip": "The parcels were in lockers. The phone numbers were not.",
+      "seriously": true,
+      "sources": [
+        {
+          "name": "The Straits Times",
+          "url": "https://www.straitstimes.com/singapore/pick-network-hit-by-cyberbreach"
+        }
+      ]
+    },
     {
       "slug": "singapore-police-force",
       "name": "Singapore Police Force",
@@ -132,6 +186,30 @@
         {
           "name": "CNA",
           "url": "https://www.channelnewsasia.com/singapore/ntuc-health-nursing-homes-data-breach-cybersecurity-6742681"
+        }
+      ]
+    },
+    {
+      "slug": "action-for-aids-singapore",
+      "name": "Action for AIDS Singapore",
+      "date": "2026-12-29",
+      "discovered": null,
+      "industry": "Healthcare",
+      "count": 2100,
+      "unit": "people",
+      "cause": "unknown",
+      "vendor": null,
+      "data": [
+        "contact",
+        "health"
+      ],
+      "summary": "The charity received a ransom demand from someone claiming to have taken client data. The registration system involved holds mobile numbers or email addresses for about 2,100 people. Test results, sexual health information and demographic details may also have been compromised. Names and NRIC numbers are not routinely collected. It said the number of people actually affected has not been established.",
+      "quip": null,
+      "seriously": false,
+      "sources": [
+        {
+          "name": "The Straits Times via Yahoo",
+          "url": "https://sg.news.yahoo.com/action-aids-singapore-data-breach-055921120.html"
         }
       ]
     },
@@ -1435,6 +1513,15 @@
   ],
   "watchlist": [
     {
+      "name": "Cordlife",
+      "date": "2026-12-31",
+      "note": "A business application was accessed. Still checking whether data was compromised. A seller online claims to have records of 513 people, which Cordlife has not confirmed.",
+      "source": {
+        "name": "The Straits Times via Yahoo",
+        "url": "https://sg.news.yahoo.com/cordlife-hit-cyberbreach-data-offered-105238644.html"
+      }
+    },
+    {
       "name": "Thomson Medical",
       "date": "2026-12-30",
       "note": "IT systems were accessed. It has not said what data was involved or how many people were affected. Hospital operations are unaffected.",
@@ -1444,12 +1531,12 @@
       }
     },
     {
-      "name": "Action for AIDS Singapore",
+      "name": "NTUC LearningHub",
       "date": "2026-12-29",
-      "note": "Received a ransom demand claiming data was taken from its testing registration systems. It is still checking the claim, and is notifying affected clients in the meantime.",
+      "note": "A service provider was hit, not its own systems. A notice circulating online says learners' names and course details were affected. NTUC LearningHub has only confirmed the incident and is still assessing the impact.",
       "source": {
-        "name": "CNA",
-        "url": "https://www.channelnewsasia.com/singapore/action-aids-singapore-receives-ransom-demand-over-alleged-data-breach-6741216"
+        "name": "Stomp",
+        "url": "https://www.stomp.sg/trending-now/ntuc-learninghub-confirms-cybersecurity-incident-involving-third-party-provider-learners-data-may-be"
       }
     },
     {
@@ -1486,6 +1573,15 @@
       "source": {
         "name": "Nium",
         "url": "https://www.instarem.com/founder-note.html"
+      }
+    },
+    {
+      "name": "Visa (Asia-Pacific)",
+      "date": "2026-11-19",
+      "note": "A service provider in the region was hit, and hackers published data linked to dining programmes. Visa says no card numbers or payment data were affected. It has not confirmed whether customers in Singapore were.",
+      "source": {
+        "name": "Cybernews",
+        "url": "https://cybernews.com/security/visa-card-data-breach/"
       }
     },
     {
