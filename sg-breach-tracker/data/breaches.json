@@ -61,6 +61,37 @@
   ],
   "breaches": [
     {
+      "slug": "mhc-medical-network",
+      "name": "MHC Medical Network",
+      "date": "2026-12-31",
+      "discovered": "2026-12-24",
+      "industry": "Healthcare",
+      "count": null,
+      "unit": null,
+      "cause": "unknown",
+      "vendor": null,
+      "data": [
+        "name",
+        "nric",
+        "contact",
+        "financial",
+        "health"
+      ],
+      "summary": "Applications used to manage members' healthcare benefits were accessed. Income Insurance, MSIG and Prudential have all warned customers. For Income customers, the data may include names, NRIC numbers, contact details, bank account numbers, claims and medical diagnoses. MHC said the data involved varies by member, and that it has found no sign of it online.",
+      "quip": "Contained the same day. Announced a week later.",
+      "seriously": true,
+      "sources": [
+        {
+          "name": "MHC Medical Network",
+          "url": "https://hmimanagedhealthcare.com/cyber-incident"
+        },
+        {
+          "name": "Goody Feed",
+          "url": "https://goodyfeed.com/income-insurance-msig-prudential-issue-data-breach-alerts-after-cyberattack-on-healthcare-service-provider/"
+        }
+      ]
+    },
+    {
       "slug": "pick-network",
       "name": "Pick! Network",
       "date": "2026-12-31",
