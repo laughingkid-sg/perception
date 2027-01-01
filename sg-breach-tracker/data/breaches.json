@@ -1576,6 +1576,15 @@
       }
     },
     {
+      "name": "Visa (Asia-Pacific)",
+      "date": "2026-11-19",
+      "note": "A service provider in the region was hit, and hackers published data linked to dining programmes. Visa says no card numbers or payment data were affected. It has not confirmed whether customers in Singapore were.",
+      "source": {
+        "name": "Cybernews",
+        "url": "https://cybernews.com/security/visa-card-data-breach/"
+      }
+    },
+    {
       "name": "Minmed",
       "date": "2026-11-11",
       "note": "A teleconsultation and screening system was hit. Clinical records were unaffected; no data types given.",
