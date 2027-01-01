@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedOn": "2026-10-02",
+  "updatedOn": "2027-01-01",
   "sourceUrl": "https://www.spgroup.com.sg/our-services/utilities/tariff-information",
   "tariffs": [
     {
@@ -32,6 +32,14 @@
       "startMonth": "2026-10",
       "endMonth": "2026-12",
       "centsPerKwhBeforeGst": 28.59,
+      "gstRate": 0.09,
+      "sourceUrl": "https://www.spgroup.com.sg/dam/spgroup/pdf/resources/billing/Historical-Electricity-Tariff.xlsx"
+    },
+    {
+      "quarter": "2027-Q1",
+      "startMonth": "2027-01",
+      "endMonth": "2027-03",
+      "centsPerKwhBeforeGst": 30.68,
       "gstRate": 0.09,
       "sourceUrl": "https://www.spgroup.com.sg/dam/spgroup/pdf/resources/billing/Historical-Electricity-Tariff.xlsx"
     }
